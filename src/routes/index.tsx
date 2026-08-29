@@ -1,24 +1,67 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import { AboutSection } from "@/components/AboutSection";
+import { CTASection } from "@/components/CTASection";
+import { ConsultationSection } from "@/components/ConsultationSection";
+import { HeroSlider } from "@/components/HeroSlider";
+import { PortfolioGallery } from "@/components/PortfolioGallery";
+import { SectionHeading } from "@/components/SectionHeading";
+import { ServicesGrid } from "@/components/ServicesGrid";
+import { StatsSection } from "@/components/StatsSection";
+import { Testimonials } from "@/components/Testimonials";
+import { gallery } from "@/lib/site";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const TITLE = "UB Capture Photography | Professional Photography Services";
+const DESCRIPTION =
+  "UB Capture Photography captures authentic moments, emotions, weddings, events, portraits, and unforgettable stories through professional photography.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:url", content: "/" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <HeroSlider />
+      <AboutSection />
+      <ServicesGrid />
+      <StatsSection />
+
+      <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
+        <SectionHeading
+          eyebrow="Featured Work"
+          title="Frames That Speak"
+          subtitle="A selection of recent weddings, celebrations and portraits from the studio archive."
+        />
+        <div className="mt-14">
+          <PortfolioGallery items={gallery.slice(0, 10)} />
+        </div>
+        <div className="mt-14 text-center">
+          <Link
+            to="/portfolio"
+            className="group inline-flex items-center gap-3 text-[0.7rem] tracking-[0.24em] text-gold uppercase"
+          >
+            View Complete Portfolio
+            <ArrowRight className="size-4 transition-transform duration-500 group-hover:translate-x-1.5" />
+          </Link>
+        </div>
+      </section>
+
+      <Testimonials />
+      <ConsultationSection />
+      <CTASection />
+    </>
   );
 }
