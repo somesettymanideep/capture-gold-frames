@@ -20,16 +20,18 @@ export function HeroSlider() {
     return () => window.clearInterval(timer);
   }, [index]);
 
+  const slide = heroSlides[index]!;
+
   return (
     <section
       aria-label="Featured photography"
       className="relative h-[100svh] min-h-[600px] w-full overflow-hidden"
       onTouchStart={(e) => {
-        touchStart.current = e.touches[0].clientX;
+        touchStart.current = e.touches[0]!.clientX;
       }}
       onTouchEnd={(e) => {
         if (touchStart.current === null) return;
-        const delta = e.changedTouches[0].clientX - touchStart.current;
+        const delta = e.changedTouches[0]!.clientX - touchStart.current;
         if (Math.abs(delta) > 50) go(index + (delta < 0 ? 1 : -1));
         touchStart.current = null;
       }}
@@ -66,23 +68,21 @@ export function HeroSlider() {
           <p className="label-eyebrow animate-fade-up">UB Capture Photography</p>
           <div className="animate-gold-sweep mt-5 h-px w-24 bg-gold" />
           <h1 className="animate-fade-up mt-6 text-4xl leading-[1.05] tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-[4.2rem]">
-            {heroSlides[index].heading}
+            {slide.heading}
           </h1>
           <p
             className="animate-fade-up mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base"
             style={{ animationDelay: "140ms" }}
           >
-            {heroSlides[index].description}
+            {slide.description}
           </p>
           <div
             className="animate-fade-up mt-10 flex flex-wrap gap-4"
             style={{ animationDelay: "260ms" }}
           >
-            <BrandLink to={heroSlides[index].primary.to}>
-              {heroSlides[index].primary.label}
-            </BrandLink>
-            <BrandLink to={heroSlides[index].secondary.to} variant="outline">
-              {heroSlides[index].secondary.label}
+            <BrandLink to={slide.primary.to}>{slide.primary.label}</BrandLink>
+            <BrandLink to={slide.secondary.to} variant="outline">
+              {slide.secondary.label}
             </BrandLink>
           </div>
         </div>

@@ -40,11 +40,11 @@ export function Lightbox({
       aria-label="Photograph viewer"
       className="fixed inset-0 z-[60] flex flex-col bg-black/97 backdrop-blur-sm"
       onTouchStart={(e) => {
-        touchStart.current = e.touches[0].clientX;
+        touchStart.current = e.touches[0]!.clientX;
       }}
       onTouchEnd={(e) => {
         if (touchStart.current === null) return;
-        const delta = e.changedTouches[0].clientX - touchStart.current;
+        const delta = e.changedTouches[0]!.clientX - touchStart.current;
         if (Math.abs(delta) > 50) onNavigate(index + (delta < 0 ? 1 : -1));
         touchStart.current = null;
       }}
