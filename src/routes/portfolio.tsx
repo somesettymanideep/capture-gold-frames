@@ -1,0 +1,45 @@
+import { createFileRoute } from "@tanstack/react-router";
+import heroThree from "@/assets/hero-3.jpg";
+import { CTASection } from "@/components/CTASection";
+import { PageHero } from "@/components/PageHero";
+import { PortfolioGallery } from "@/components/PortfolioGallery";
+
+const TITLE = "Photography Portfolio | UB Capture Photography";
+const DESCRIPTION =
+  "Browse the UB Capture Photography portfolio — weddings, pre-weddings, events, portraits, candid and cinematic photography.";
+
+export const Route = createFileRoute("/portfolio")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:url", content: "/portfolio" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
+    ],
+    links: [{ rel: "canonical", href: "/portfolio" }],
+  }),
+  component: PortfolioPage,
+});
+
+function PortfolioPage() {
+  return (
+    <>
+      <PageHero
+        title="Our Portfolio"
+        crumb="Portfolio"
+        subtitle="A collection of stories, emotions, and unforgettable moments."
+        image={heroThree}
+        imageAlt="Candid dancing at an evening celebration with golden lights"
+      />
+
+      <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
+        <PortfolioGallery />
+      </section>
+
+      <CTASection />
+    </>
+  );
+}
