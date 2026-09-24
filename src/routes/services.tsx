@@ -1,7 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import svcCinematic from "@/assets/svc-cinematic.jpg";
-import { BrandLink } from "@/components/BrandButton";
+import { brandButton } from "@/components/BrandButton";
 import { CTASection } from "@/components/CTASection";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
@@ -84,9 +84,13 @@ function ServicesPage() {
                         </li>
                       ))}
                     </ul>
-                    <BrandLink to="/contact" className="mt-10">
-                      Enquire About This Service
-                    </BrandLink>
+                    <Link
+                      to="/services/$serviceId"
+                      params={{ serviceId: service.key }}
+                      className={cn(brandButton(), "mt-10")}
+                    >
+                      Explore This Service
+                    </Link>
                   </div>
                 </Reveal>
               </section>
