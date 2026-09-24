@@ -169,6 +169,28 @@ function ServicesNavigation({ activeSlug }: { activeSlug: string }) {
   );
 }
 
+function ServiceBreadcrumb({ title, image }: { title: string; image: string }) {
+  const itemClass = "text-foreground/75 transition-colors hover:text-gold";
+  return (
+    <nav aria-label="Breadcrumb" className="cinematic-theme relative overflow-hidden border-b border-gold/25 bg-ink">
+      <img src={image} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-center" />
+      <div className="image-overlay-gradient absolute inset-0" />
+      <div className="relative z-10 mx-auto flex max-w-[1512px] flex-col gap-4 px-4 py-9 sm:px-6 sm:py-11 lg:flex-row lg:items-center lg:justify-between lg:px-10">
+        <ol className="flex flex-wrap items-center gap-2 text-[0.62rem] tracking-[0.18em] uppercase sm:text-[0.68rem]">
+          <li><Link to="/" className={itemClass}>Home</Link></li>
+          <li aria-hidden="true" className="text-gold/70"><ChevronRight className="size-3" /></li>
+          <li><Link to="/services" className={itemClass}>Services</Link></li>
+          <li aria-hidden="true" className="text-gold/70"><ChevronRight className="size-3" /></li>
+          <li aria-current="page" className="text-gold">{title}</li>
+        </ol>
+        <Link to="/portfolio" className="group flex w-fit items-center gap-2 text-[0.62rem] tracking-[0.18em] text-gold uppercase sm:text-[0.68rem]">
+          View Portfolio <ArrowRight className="size-3 transition-transform group-hover:translate-x-1" />
+        </Link>
+      </div>
+    </nav>
+  );
+}
+
 function MobileServiceMenu({ activeSlug }: { activeSlug: string }) {
   return (
     <nav aria-label="Photography services" className="dark-surface border-b border-gold/25 bg-ink lg:hidden">
