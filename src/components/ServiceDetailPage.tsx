@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import heroOne from "@/assets/hero-1.jpg";
 import heroTwo from "@/assets/hero-2.jpg";
@@ -15,17 +15,17 @@ import svcEvent from "@/assets/svc-event.jpg";
 import svcPortrait from "@/assets/svc-portrait.jpg";
 import svcPrewedding from "@/assets/svc-prewedding.jpg";
 import svcWedding from "@/assets/svc-wedding.jpg";
+import logo from "@/assets/ub-capture-logo.png.asset.json";
 import { BrandAnchor, BrandLink } from "@/components/BrandButton";
 import { Reveal } from "@/components/Reveal";
 import { whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const slides = [heroOne, svcWedding, galOne, heroThree];
 const slideAlts = [
-  "Bride and groom framed by a glowing wedding arch",
+  "Bride and groom sharing a quiet wedding moment",
   "Wedding rings exchanged in warm candlelight",
   "Bridal details with jewellery and roses",
-  "Wedding guests celebrating beneath golden lights",
+  "Wedding celebration beneath golden lights",
 ];
 
 export const serviceCatalogue = [
@@ -53,19 +53,19 @@ const introLines = [
 ];
 
 const highlights = [
-  ["Authentic Emotions", "Real expressions and genuine moments, observed with patience."],
-  ["Timeless Portraits", "Elegant portraits designed to live beautifully beyond trends."],
-  ["Details That Matter", "From rings and décor to the smallest emotional gestures."],
-  ["Candid Moments", "Natural photographs captured without interrupting the moment."],
-  ["Story-Driven Frames", "A considered visual narrative of your complete celebration."],
+  ["Authentic Emotions", "Real expressions and genuine moments."],
+  ["Timeless Portraits", "Elegant portraits designed to live beyond trends."],
+  ["Details That Matter", "The smallest emotional details, carefully seen."],
+  ["Candid Moments", "Natural photographs captured without forced poses."],
+  ["Story-Driven Frames", "A visual narrative of your complete celebration."],
 ];
 
 const process = [
-  ["Consultation", "We begin by understanding your vision, people and priorities."],
-  ["Planning", "Together, we shape locations, timelines and our visual approach."],
-  ["Capture", "We preserve genuine emotions and important details as they unfold."],
-  ["Curation", "Every strongest frame is selected and professionally refined."],
-  ["Delivery", "Your memories arrive as one beautifully curated collection."],
+  ["Consultation", "Understand your vision and requirements."],
+  ["Planning", "Plan locations, timelines and approach."],
+  ["Capture", "Capture genuine emotions and important details."],
+  ["Curation", "Select and professionally refine the strongest frames."],
+  ["Delivery", "Your memories in a beautifully curated collection."],
 ];
 
 const consultationMessage =
@@ -73,45 +73,35 @@ const consultationMessage =
 
 function ConsultationActions({ compact = false }: { compact?: boolean }) {
   return (
-    <div className={cn("flex gap-3", compact ? "flex-col" : "flex-col sm:flex-row")}>
-      <BrandLink to="/contact" className="w-full">Book a Consultation</BrandLink>
-      <BrandAnchor
-        href={whatsappLink(consultationMessage)}
-        target="_blank"
-        rel="noreferrer"
-        variant="outline"
-        className="w-full"
-      >
-        <MessageCircle className="size-4" />
-        WhatsApp Us
+    <div className={cn("flex gap-2", compact ? "flex-col" : "flex-col sm:flex-row")}> 
+      <BrandLink to="/contact" size="sm" className="w-full whitespace-nowrap">Book a Consultation <ArrowRight className="size-3" /></BrandLink>
+      <BrandAnchor href={whatsappLink(consultationMessage)} target="_blank" rel="noreferrer" variant="outline" size="sm" className="w-full whitespace-nowrap">
+        <MessageCircle className="size-3.5" /> WhatsApp Us
       </BrandAnchor>
     </div>
   );
 }
 
-function ServiceSlider({ title }: { title: string }) {
+function ServiceSlider({ title, activeImage, serviceNumber }: { title: string; activeImage: string; serviceNumber: number }) {
+  const images = Array.from(new Set([activeImage, heroOne, galOne, heroThree])).slice(0, 4);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchStart = useRef<number | null>(null);
 
   useEffect(() => {
     if (paused) return;
-    const timer = window.setInterval(() => setIndex((current) => (current + 1) % slides.length), 6500);
+    const timer = window.setInterval(() => setIndex((current) => (current + 1) % images.length), 6500);
     return () => window.clearInterval(timer);
-  }, [paused]);
+  }, [images.length, paused]);
 
-  const move = (direction: number) => {
-    setIndex((current) => (current + direction + slides.length) % slides.length);
-  };
+  const move = (direction: number) => setIndex((current) => (current + direction + images.length) % images.length);
 
   return (
     <section
-      className="service-slider cinematic-theme relative h-[580px] w-full overflow-hidden sm:h-auto sm:aspect-[16/10]"
+      className="service-slider cinematic-theme relative h-[560px] w-full overflow-hidden border-b border-gold/30 sm:h-[610px] lg:h-[430px]"
       aria-label={`${title} gallery`}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
+      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)}
       onTouchStart={(event) => { touchStart.current = event.touches[0]?.clientX ?? null; }}
       onTouchEnd={(event) => {
         const start = touchStart.current;
@@ -120,61 +110,38 @@ function ServiceSlider({ title }: { title: string }) {
         touchStart.current = null;
       }}
     >
-      {slides.map((image, slideIndex) => (
-        <div
-          key={image}
-          className={cn(
-            "absolute inset-0 transition-opacity duration-[1400ms] ease-out",
-            slideIndex === index ? "opacity-100" : "pointer-events-none opacity-0",
-          )}
-          aria-hidden={slideIndex !== index}
-        >
-          <img
-            src={image}
-            alt={slideAlts[slideIndex] ?? `${title} celebration`}
-            width={1920}
-            height={1088}
-            fetchPriority={slideIndex === 0 ? "high" : "low"}
-            loading={slideIndex === 0 ? "eager" : "lazy"}
-            decoding="async"
-            className={cn("h-full w-full object-cover", slideIndex === index && "animate-service-frame")}
-          />
+      {images.map((image, slideIndex) => (
+        <div key={image} className={cn("absolute inset-0 transition-opacity duration-[1400ms] ease-out", slideIndex === index ? "opacity-100" : "pointer-events-none opacity-0")} aria-hidden={slideIndex !== index}>
+          <img src={image} alt={slideAlts[slideIndex] ?? `${title} celebration`} width={1920} height={1088} fetchPriority={slideIndex === 0 ? "high" : "low"} loading={slideIndex === 0 ? "eager" : "lazy"} decoding="async" className={cn("h-full w-full object-cover object-center", slideIndex === index && "animate-service-frame")} />
         </div>
       ))}
       <div className="service-grain pointer-events-none absolute inset-0" />
-      <div className="image-overlay-gradient absolute inset-0" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--ink)_0%,color-mix(in_oklab,var(--ink)_78%,transparent)_34%,transparent_70%,color-mix(in_oklab,var(--ink)_38%,transparent)_100%)]" />
 
-      <div className="absolute inset-x-0 bottom-0 z-10 p-6 sm:p-10 lg:p-12">
-        <p className="label-eyebrow">01 / Wedding</p>
-        <h1 className="mt-5 max-w-3xl text-4xl leading-none text-foreground uppercase sm:text-5xl lg:text-6xl">
-          {title}
-        </h1>
-        <p className="mt-5 max-w-xl text-sm tracking-[0.18em] text-muted-foreground uppercase sm:text-base">
-          Every moment deserves to be remembered.
-        </p>
-        <div className="mt-8 flex items-center justify-between gap-5 border-t border-border pt-5">
-          <div className="flex flex-1 gap-2" aria-label="Slide progress">
-            {slides.map((image, slideIndex) => (
-              <button
-                key={image}
-                type="button"
-                onClick={() => setIndex(slideIndex)}
-                aria-label={`Show image ${slideIndex + 1}`}
-                className="group flex h-8 flex-1 items-center rounded-[25px]"
-              >
-                <span className={cn("h-px w-full transition-colors duration-500", slideIndex === index ? "bg-gold" : "bg-foreground/30 group-hover:bg-gold/70")} />
-              </button>
-            ))}
-          </div>
-          <div className="flex shrink-0 gap-2">
-            <button type="button" onClick={() => move(-1)} aria-label="Previous image" className="grid size-11 place-items-center rounded-[25px] border border-border text-foreground transition-colors hover:border-gold hover:text-gold">
-              <ArrowLeft className="size-4" />
+      <div className="absolute inset-y-0 left-0 z-10 flex w-full flex-col justify-center px-7 pb-16 sm:px-12 lg:w-[62%] lg:px-12 lg:pb-8">
+        <p className="label-eyebrow">{String(serviceNumber).padStart(2, "0")} / {String(serviceCatalogue.length).padStart(2, "0")} &nbsp; {title.replace(" Photography", "")}</p>
+        <h1 className="mt-5 max-w-xl text-4xl leading-[0.95] text-foreground uppercase sm:text-6xl lg:text-5xl xl:text-6xl">{title}</h1>
+        <p className="mt-5 text-[0.66rem] font-medium tracking-[0.16em] text-gold uppercase sm:text-xs">Every moment deserves to be remembered.</p>
+      </div>
+
+      <div className="absolute bottom-6 left-7 z-20 flex items-center gap-5 sm:left-12 lg:bottom-8">
+        <button type="button" onClick={() => move(-1)} aria-label="Previous image" className="grid size-10 place-items-center rounded-[25px] border border-foreground/35 text-foreground transition-colors hover:border-gold hover:text-gold"><ArrowLeft className="size-4" /></button>
+        <div className="flex gap-2" aria-label="Slide progress">
+          {images.map((image, slideIndex) => (
+            <button key={image} type="button" onClick={() => setIndex(slideIndex)} aria-label={`Show image ${slideIndex + 1}`} className="flex h-8 items-center rounded-[25px]">
+              <span className={cn("h-px transition-[width,background-color] duration-500", slideIndex === index ? "w-10 bg-gold" : "w-5 bg-foreground/40 hover:bg-gold/70")} />
             </button>
-            <button type="button" onClick={() => move(1)} aria-label="Next image" className="grid size-11 place-items-center rounded-[25px] border border-border text-foreground transition-colors hover:border-gold hover:text-gold">
-              <ArrowRight className="size-4" />
-            </button>
-          </div>
+          ))}
         </div>
+        <button type="button" onClick={() => move(1)} aria-label="Next image" className="grid size-10 place-items-center rounded-[25px] border border-foreground/35 text-foreground transition-colors hover:border-gold hover:text-gold"><ArrowRight className="size-4" /></button>
+      </div>
+
+      <div className="absolute bottom-5 right-5 z-20 hidden w-14 flex-col gap-2 lg:flex">
+        {images.map((image, slideIndex) => (
+          <button key={image} type="button" onClick={() => setIndex(slideIndex)} aria-label={`Show image ${slideIndex + 1}`} className={cn("h-14 overflow-hidden rounded-[2px] border transition-colors", slideIndex === index ? "border-gold" : "border-foreground/20 hover:border-gold/60")}>
+            <img src={image} alt="" className="h-full w-full object-cover" />
+          </button>
+        ))}
       </div>
     </section>
   );
@@ -183,23 +150,16 @@ function ServiceSlider({ title }: { title: string }) {
 function ServicesNavigation({ activeSlug }: { activeSlug: string }) {
   return (
     <nav aria-label="Photography services">
-      <p className="label-eyebrow mb-6">Our Services</p>
-      <ol>
+      <h2 className="border-b border-border pb-5 text-xl uppercase">Our Services</h2>
+      <ol className="mt-2">
         {serviceCatalogue.map((service, index) => {
           const active = service.slug === activeSlug;
           return (
             <li key={service.slug}>
-              <Link
-                to="/services/$serviceId"
-                params={{ serviceId: service.slug }}
-                className={cn(
-                  "group grid grid-cols-[2rem_1fr_auto] items-center gap-2 border-l py-3 pl-4 transition-all duration-500",
-                  active ? "border-gold bg-gold/8 text-gold" : "border-border text-muted-foreground hover:border-gold/50 hover:text-foreground",
-                )}
-              >
-                <span className="text-[0.6rem] tracking-[0.16em]">{String(index + 1).padStart(2, "0")}</span>
-                <span className={cn("text-[0.68rem] tracking-[0.12em] uppercase", active && "text-[0.72rem]")}>{service.title}</span>
-                <ArrowRight className={cn("size-3 opacity-0 transition-all", active && "translate-x-0 opacity-100", !active && "-translate-x-1 group-hover:translate-x-0 group-hover:opacity-100")} />
+              <Link to="/services/$serviceId" params={{ serviceId: service.slug }} className={cn("group grid min-h-12 grid-cols-[2rem_1fr_auto] items-center gap-2 border-b border-border px-3 transition-all duration-500", active ? "border-l-4 border-l-gold bg-gold/10 text-gold" : "text-muted-foreground hover:bg-foreground/5 hover:text-foreground")}>
+                <span className="text-[0.62rem] tracking-[0.14em]">{String(index + 1).padStart(2, "0")}</span>
+                <span className={cn("text-[0.66rem] tracking-[0.04em] uppercase", active && "font-medium")}>{service.title}</span>
+                {active ? <span className="text-[0.5rem] tracking-[0.14em] uppercase">Active</span> : <ArrowRight className="size-3 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />}
               </Link>
             </li>
           );
@@ -211,18 +171,10 @@ function ServicesNavigation({ activeSlug }: { activeSlug: string }) {
 
 function MobileServiceMenu({ activeSlug }: { activeSlug: string }) {
   return (
-    <nav aria-label="Photography services" className="border-y border-border bg-background lg:hidden">
-      <div className="flex snap-x gap-7 overflow-x-auto px-5 py-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <nav aria-label="Photography services" className="dark-surface border-b border-gold/25 bg-ink lg:hidden">
+      <div className="flex snap-x gap-7 overflow-x-auto px-5 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {serviceCatalogue.map((service) => (
-          <Link
-            key={service.slug}
-            to="/services/$serviceId"
-            params={{ serviceId: service.slug }}
-            className={cn(
-              "shrink-0 snap-start border-b pb-2 text-[0.65rem] tracking-[0.18em] uppercase",
-              service.slug === activeSlug ? "border-gold text-gold-contrast" : "border-transparent text-muted-foreground",
-            )}
-          >
+          <Link key={service.slug} to="/services/$serviceId" params={{ serviceId: service.slug }} className={cn("shrink-0 snap-start border-b pb-2 text-[0.62rem] tracking-[0.16em] uppercase", service.slug === activeSlug ? "border-gold text-gold" : "border-transparent text-muted-foreground")}>
             {service.title.replace(" Photography", "")}
           </Link>
         ))}
@@ -233,130 +185,105 @@ function MobileServiceMenu({ activeSlug }: { activeSlug: string }) {
 
 export function ServiceDetailPage({ serviceId }: { serviceId: string }) {
   const active = serviceCatalogue.find((service) => service.slug === serviceId) ?? serviceCatalogue[0];
-  const title = active?.title ?? "Wedding Photography";
-  const activeSlug = active?.slug ?? "wedding";
+  const title = active.title;
+  const activeSlug = active.slug;
+  const serviceNumber = serviceCatalogue.findIndex((service) => service.slug === activeSlug) + 1;
   const related = serviceCatalogue.filter((service) => service.slug !== activeSlug).slice(0, 3);
 
   return (
-    <div className="bg-background pb-24 pt-[68px] sm:pt-[80px]">
+    <div className="dark-surface bg-ink pt-[68px] sm:pt-[80px]">
       <MobileServiceMenu activeSlug={activeSlug} />
-      <div className="mx-auto max-w-[1440px] px-0 lg:px-8 xl:px-10">
-        <div className="grid items-start lg:grid-cols-[minmax(0,3fr)_minmax(260px,1fr)] lg:gap-10 xl:gap-14">
-          <article className="min-w-0">
-            <ServiceSlider title={title} />
+      <div className="mx-auto max-w-[1440px] border-x border-gold/25">
+        <div className="grid items-start lg:grid-cols-[minmax(0,3.22fr)_minmax(285px,1fr)]">
+          <article className="min-w-0 border-gold/25 lg:border-r">
+            <ServiceSlider title={title} activeImage={active.image} serviceNumber={serviceNumber} />
 
-            <section className="px-5 py-24 sm:px-8 lg:px-0 lg:py-32">
-              <Reveal><p className="label-eyebrow">The Story</p></Reveal>
-              <Reveal delay={70}>
-                <h2 className="mt-5 max-w-4xl text-4xl leading-[1.08] uppercase sm:text-5xl lg:text-6xl">
-                  Capturing the moments<br />that matter most.
-                </h2>
-              </Reveal>
-              <div className="mt-10 max-w-3xl space-y-4 border-l border-gold/40 pl-6 sm:pl-8">
-                {introLines.map((line, index) => (
-                  <Reveal key={line} delay={index * 70}>
-                    <p className="text-base leading-8 text-muted-foreground sm:text-lg">{line}</p>
-                  </Reveal>
-                ))}
-              </div>
-              <Reveal delay={420} className="mt-10 lg:hidden">
-                <div className="border-y border-border py-8">
-                  <p className="label-eyebrow mb-5">Begin Your Story</p>
-                  <ConsultationActions />
+            <section className="grid border-b border-border lg:grid-cols-[1.12fr_.88fr]">
+              <div className="px-6 py-12 sm:px-10 lg:px-12 lg:py-8">
+                <Reveal><h2 className="max-w-xl text-3xl leading-[1.02] uppercase sm:text-4xl">Capturing the moments<br />that matter most.</h2></Reveal>
+                <div className="mt-6 max-w-2xl space-y-1.5">
+                  {introLines.map((line, index) => <Reveal key={line} delay={index * 55}><p className="text-[0.76rem] leading-5 text-muted-foreground sm:text-sm sm:leading-6">{line}</p></Reveal>)}
                 </div>
+                <Reveal delay={360} className="mt-8 lg:hidden"><ConsultationActions /></Reveal>
+              </div>
+              <Reveal kind="right" className="relative min-h-72 overflow-hidden border-t border-border lg:min-h-0 lg:border-l lg:border-t-0">
+                <img src={galOne} alt="Bride's hands decorated with traditional henna and jewellery" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] hover:scale-105" />
+                <div className="image-overlay-gradient absolute inset-0" />
+                <img src={logo.url} alt="" className="absolute left-1/2 top-1/2 w-20 -translate-x-1/2 -translate-y-1/2 opacity-80" />
+                <p className="absolute bottom-6 left-6 font-[family-name:var(--font-display)] text-lg italic text-foreground">Real Emotions.<br />Timeless Frames.</p>
               </Reveal>
             </section>
 
-            <section className="dark-surface bg-ink px-5 py-24 sm:px-8 lg:px-12 lg:py-28">
-              <Reveal><p className="label-eyebrow">What We Capture</p></Reveal>
-              <Reveal delay={70}><h2 className="mt-5 text-4xl uppercase sm:text-5xl">Honest. Artful. Enduring.</h2></Reveal>
-              <div className="mt-14 grid gap-x-10 sm:grid-cols-2">
+            <section className="border-b border-border px-6 py-9 sm:px-10 lg:px-12 lg:py-7">
+              <Reveal><div className="flex items-center gap-5"><h2 className="shrink-0 text-xl uppercase sm:text-2xl">What We Capture</h2><span className="h-px flex-1 bg-gold/55" /></div></Reveal>
+              <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-5">
                 {highlights.map(([heading, text], index) => (
-                  <Reveal key={heading} delay={(index % 2) * 100} className={cn("border-t border-border py-8", index === highlights.length - 1 && "sm:col-span-2 sm:max-w-[50%]")}>
-                    <div className="flex gap-5">
-                      <span className="pt-1 text-[0.62rem] tracking-[0.2em] text-gold">{String(index + 1).padStart(2, "0")}</span>
-                      <div>
-                        <h3 className="text-lg tracking-[0.08em] uppercase">{heading}</h3>
-                        <p className="mt-3 text-sm leading-7 text-muted-foreground">{text}</p>
-                      </div>
-                    </div>
+                  <Reveal key={heading} delay={index * 65} className="border-b border-border py-5 sm:px-5 sm:first:pl-0 lg:border-b-0 lg:border-r lg:py-0 lg:last:border-r-0">
+                    <span className="text-lg text-gold">{String(index + 1).padStart(2, "0")}</span>
+                    <h3 className="mt-2 text-xs tracking-[0.07em] uppercase">{heading}</h3>
+                    <p className="mt-2 text-[0.64rem] leading-4 text-muted-foreground">{text}</p>
                   </Reveal>
                 ))}
               </div>
             </section>
 
-            <Reveal kind="scale" className="service-story relative mx-5 my-24 min-h-[620px] overflow-hidden sm:mx-8 lg:-mx-5 lg:my-32">
+            <Reveal kind="scale" className="service-story relative min-h-[230px] overflow-hidden border-b border-gold/25 sm:min-h-[280px] lg:min-h-[210px]">
               <img src={heroTwo} alt="Newlywed couple sharing a quiet moment at dusk" width={1920} height={1088} loading="lazy" decoding="async" className="service-story-image absolute inset-0 h-[112%] w-full object-cover" />
-              <div className="image-overlay-gradient absolute inset-0" />
-              <div className="cinematic-theme absolute inset-x-0 bottom-0 p-8 sm:p-12 lg:p-16">
-                <p className="label-eyebrow">Unscripted Beauty</p>
-                <h2 className="mt-5 text-4xl leading-tight uppercase sm:text-5xl lg:text-6xl">The moments<br />between the moments.</h2>
+              <div className="absolute inset-0 bg-[linear-gradient(90deg,color-mix(in_oklab,var(--ink)_88%,transparent),color-mix(in_oklab,var(--ink)_28%,transparent),transparent)]" />
+              <div className="absolute inset-y-0 left-0 flex items-center px-8 sm:px-12">
+                <h2 className="text-3xl leading-[0.98] uppercase sm:text-4xl">The moments<br />between the moments.</h2>
               </div>
             </Reveal>
 
-            <section className="px-5 py-8 sm:px-8 lg:px-0 lg:py-12">
-              <Reveal><p className="label-eyebrow">The Experience</p></Reveal>
-              <Reveal delay={70}><h2 className="mt-5 text-4xl uppercase sm:text-5xl">From vision to heirloom.</h2></Reveal>
-              <div className="relative mt-14 max-w-3xl before:absolute before:bottom-5 before:left-[1.35rem] before:top-5 before:w-px before:bg-gold/40">
+            <section className="border-b border-border px-6 py-12 sm:px-10 lg:px-12 lg:py-8">
+              <Reveal><h2 className="text-xl uppercase sm:text-2xl">The Experience</h2></Reveal>
+              <div className="relative mt-8 grid gap-8 before:absolute before:left-4 before:top-4 before:h-[calc(100%-2rem)] before:w-px before:bg-gold/55 lg:grid-cols-5 lg:gap-0 lg:before:left-5 lg:before:right-5 lg:before:top-4 lg:before:h-px lg:before:w-auto">
                 {process.map(([heading, text], index) => (
-                  <Reveal key={heading} delay={index * 80} className="relative grid grid-cols-[2.75rem_1fr] gap-6 pb-12 last:pb-0">
-                    <span className="relative z-10 grid size-11 place-items-center rounded-[25px] border border-gold bg-background text-[0.6rem] text-gold-contrast">{String(index + 1).padStart(2, "0")}</span>
-                    <div className="pt-2">
-                      <h3 className="text-lg tracking-[0.1em] uppercase">{heading}</h3>
-                      <p className="mt-3 text-sm leading-7 text-muted-foreground">{text}</p>
+                  <Reveal key={heading} delay={index * 65} className="relative grid grid-cols-[2rem_1fr] gap-5 pl-0 lg:block lg:border-r lg:border-border lg:px-5 lg:first:pl-0 lg:last:border-r-0">
+                    <span className="relative z-10 grid size-8 place-items-center rounded-[25px] border border-gold bg-ink text-[0.55rem] text-gold">{String(index + 1).padStart(2, "0")}</span>
+                    <div className="lg:mt-6">
+                      <h3 className="text-[0.68rem] tracking-[0.09em] uppercase">{heading}</h3>
+                      <p className="mt-2 text-[0.62rem] leading-4 text-muted-foreground">{text}</p>
                     </div>
                   </Reveal>
                 ))}
               </div>
             </section>
 
-            <section className="px-5 py-24 sm:px-8 lg:px-0 lg:py-32">
-              <Reveal><p className="label-eyebrow">Selected Frames</p></Reveal>
-              <Reveal delay={70}><h2 className="mt-5 text-4xl uppercase sm:text-5xl">A celebration, composed.</h2></Reveal>
-              <div className="mt-14 grid auto-rows-[180px] grid-cols-2 gap-3 sm:auto-rows-[230px] lg:grid-cols-12">
+            <section className="border-b border-border px-6 py-12 sm:px-10 lg:px-12 lg:py-8">
+              <Reveal><div className="flex items-end justify-between gap-5"><h2 className="text-xl uppercase sm:text-2xl">More Moments From Our Journey</h2><Link to="/portfolio" className="hidden items-center gap-2 text-[0.56rem] tracking-[0.14em] text-gold uppercase sm:flex">View Full Gallery <ArrowRight className="size-3" /></Link></div></Reveal>
+              <div className="mt-6 grid auto-rows-[115px] grid-cols-2 gap-2 sm:auto-rows-[150px] sm:grid-cols-12">
                 {[
-                  [galOne, "Bridal jewellery and floral details", "The Details", "col-span-1 row-span-2 lg:col-span-4"],
-                  [galThree, "Couple beneath glowing celebration lights", "The Connection", "col-span-1 lg:col-span-8"],
-                  [galFive, "Golden wedding stage and floral décor", "The Setting", "col-span-1 lg:col-span-5"],
-                  [galTwo, "Groom preparing in soft window light", "The Preparation", "col-span-1 row-span-2 lg:col-span-3"],
-                  [galFour, "Child laughing during a wedding celebration", "The Joy", "col-span-1 lg:col-span-4"],
+                  [galOne, "Bridal jewellery and floral details", "The Details", "row-span-2 sm:col-span-4"],
+                  [galTwo, "Groom preparing in soft window light", "The Preparation", "sm:col-span-4"],
+                  [galFive, "Golden wedding stage and floral décor", "The Setting", "sm:col-span-4"],
+                  [galThree, "Couple beneath glowing celebration lights", "The Connection", "sm:col-span-5"],
+                  [galFour, "Child laughing during a celebration", "The Joy", "sm:col-span-3"],
                 ].map(([image, alt, label, placement], index) => (
-                  <Reveal key={image} kind="scale" delay={(index % 3) * 70} className={cn("group relative min-h-0 overflow-hidden", placement)}>
+                  <Reveal key={image} kind="scale" delay={(index % 3) * 60} className={cn("group relative min-h-0 overflow-hidden border border-border", placement)}>
                     <img src={image} alt={alt} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110" />
                     <div className="image-overlay absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                    <div className="cinematic-theme absolute inset-x-0 bottom-0 flex translate-y-3 items-center justify-between p-5 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-                      <span className="text-[0.65rem] tracking-[0.2em] text-gold uppercase">{label}</span>
-                      <ArrowRight className="size-4 text-gold" />
-                    </div>
+                    <div className="absolute inset-x-0 bottom-0 flex translate-y-3 items-center justify-between p-4 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100"><span className="text-[0.58rem] tracking-[0.18em] text-gold uppercase">{label}</span><ArrowUpRight className="size-4 text-gold" /></div>
                   </Reveal>
                 ))}
               </div>
             </section>
 
-            <section className="dark-surface relative overflow-hidden border-y border-gold/30 bg-ink px-5 py-24 text-center sm:px-8 lg:py-28">
+            <section className="relative mx-6 my-7 overflow-hidden border border-gold/55 px-6 py-7 sm:mx-10 lg:mx-12 lg:grid lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-8 lg:px-10">
               <div className="gold-animated-border absolute inset-x-0 top-0 h-px" />
-              <Reveal><p className="label-eyebrow">Your Chapter</p></Reveal>
-              <Reveal delay={70}><h2 className="mt-5 text-4xl uppercase sm:text-5xl lg:text-6xl">Ready to create<br />your story?</h2></Reveal>
-              <Reveal delay={140}><p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-muted-foreground">Let's talk about your vision and create photographs that feel as unforgettable as the moment itself.</p></Reveal>
-              <Reveal delay={210} className="mx-auto mt-10 max-w-xl"><ConsultationActions /></Reveal>
+              <img src={heroThree} alt="Wedding couple in cinematic silhouette" loading="lazy" decoding="async" className="absolute inset-0 h-full w-[38%] object-cover opacity-35 [mask-image:linear-gradient(to_right,black,transparent)]" />
+              <Reveal className="relative"><h2 className="text-3xl leading-none uppercase sm:text-4xl">Ready to create<br />your story?</h2></Reveal>
+              <Reveal delay={80} className="relative mt-6 lg:mt-0"><p className="mb-5 text-xs leading-5 text-muted-foreground">Let's talk about your vision and create photographs that feel as unforgettable as the moment itself.</p><ConsultationActions /></Reveal>
             </section>
 
-            <section className="px-5 py-24 sm:px-8 lg:px-0 lg:py-32">
-              <Reveal><p className="label-eyebrow">Continue Exploring</p></Reveal>
-              <Reveal delay={70}><h2 className="mt-5 text-4xl uppercase sm:text-5xl">Explore other services.</h2></Reveal>
-              <div className="mt-14 grid gap-5 sm:grid-cols-3">
+            <section className="border-t border-border px-6 py-12 sm:px-10 lg:px-12 lg:py-8">
+              <Reveal><h2 className="text-xl uppercase sm:text-2xl">Explore Other Services</h2></Reveal>
+              <div className="mt-6 grid gap-3 sm:grid-cols-3">
                 {related.map((service, index) => (
-                  <Reveal key={service.slug} delay={index * 80}>
-                    <Link to="/services/$serviceId" params={{ serviceId: service.slug }} className="group block border border-border bg-card">
-                      <div className="aspect-[4/5] overflow-hidden">
-                        <img src={service.image} alt={service.title} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110" />
-                      </div>
-                      <div className="p-6">
-                        <span className="text-[0.6rem] tracking-[0.2em] text-gold-contrast">{String(index + 2).padStart(2, "0")}</span>
-                        <h3 className="mt-3 text-xl">{service.title}</h3>
-                        <p className="mt-3 text-sm leading-6 text-muted-foreground">{service.short}</p>
-                        <span className="mt-6 flex items-center gap-3 text-[0.65rem] tracking-[0.18em] text-gold-contrast uppercase after:h-px after:w-8 after:bg-gold after:transition-[width] after:duration-500 group-hover:after:w-14">Explore <ArrowRight className="size-3 transition-transform group-hover:translate-x-1" /></span>
-                      </div>
+                  <Reveal key={service.slug} delay={index * 70}>
+                    <Link to="/services/$serviceId" params={{ serviceId: service.slug }} className="group grid min-h-36 grid-cols-[42%_1fr] border border-border bg-card/20">
+                      <div className="overflow-hidden"><img src={service.image} alt={service.title} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110" /></div>
+                      <div className="flex flex-col p-4"><span className="text-[0.56rem] tracking-[0.18em] text-gold">{String(index + 2).padStart(2, "0")}</span><h3 className="mt-2 text-sm uppercase">{service.title}</h3><p className="mt-2 line-clamp-2 text-[0.6rem] leading-4 text-muted-foreground">{service.short}</p><span className="mt-auto flex items-center gap-2 pt-4 text-[0.56rem] tracking-[0.16em] text-gold uppercase">Explore <ArrowRight className="size-3 transition-transform group-hover:translate-x-1" /></span></div>
                     </Link>
                   </Reveal>
                 ))}
@@ -364,12 +291,11 @@ export function ServiceDetailPage({ serviceId }: { serviceId: string }) {
             </section>
           </article>
 
-          <aside className="sticky top-24 hidden max-h-[calc(100vh-7rem)] overflow-y-auto border-l border-border pl-8 pr-2 [scrollbar-width:thin] lg:block">
+          <aside className="sticky top-20 hidden max-h-[calc(100vh-5rem)] overflow-y-auto bg-ink px-7 py-7 [scrollbar-color:var(--gold)_transparent] [scrollbar-width:thin] lg:block">
             <ServicesNavigation activeSlug={activeSlug} />
-            <div className="mt-8 border-t border-gold/35 pt-8">
-              <p className="label-eyebrow">Let's Capture</p>
-              <h2 className="mt-4 text-3xl leading-tight uppercase">Your story.</h2>
-              <p className="mt-4 text-sm leading-6 text-muted-foreground">Have a project or special moment coming up? Let's create something timeless together.</p>
+            <div className="mt-7 border border-gold/65 p-6">
+              <h2 className="text-2xl leading-[1.02] uppercase">Let's Capture<br />Your Story.</h2>
+              <p className="mt-5 text-[0.68rem] leading-5 text-muted-foreground">Have a photography project or special moment coming up? Let's create something timeless together.</p>
               <div className="mt-6"><ConsultationActions compact /></div>
             </div>
           </aside>
