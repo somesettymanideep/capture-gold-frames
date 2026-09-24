@@ -56,7 +56,7 @@ export function Testimonials() {
               type="button"
               onClick={() => go(index - 1)}
               aria-label="Previous testimonial"
-              className="grid size-10 place-items-center border border-border text-foreground/80 transition-colors hover:border-gold hover:text-gold"
+              className="grid size-10 place-items-center rounded-[25px] border border-border text-foreground/80 transition-colors hover:border-gold hover:text-gold"
             >
               <ChevronLeft className="size-4" />
             </button>
@@ -78,7 +78,7 @@ export function Testimonials() {
               type="button"
               onClick={() => go(index + 1)}
               aria-label="Next testimonial"
-              className="grid size-10 place-items-center border border-border text-foreground/80 transition-colors hover:border-gold hover:text-gold"
+              className="grid size-10 place-items-center rounded-[25px] border border-border text-foreground/80 transition-colors hover:border-gold hover:text-gold"
             >
               <ChevronRight className="size-4" />
             </button>
