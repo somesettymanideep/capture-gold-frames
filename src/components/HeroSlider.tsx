@@ -25,7 +25,7 @@ export function HeroSlider() {
   return (
     <section
       aria-label="Featured photography"
-      className="relative h-[100svh] min-h-[600px] w-full overflow-hidden"
+      className="cinematic-theme relative h-[100svh] min-h-[600px] w-full overflow-hidden"
       onTouchStart={(e) => {
         touchStart.current = e.touches[0]!.clientX;
       }}

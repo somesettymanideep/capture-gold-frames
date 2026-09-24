@@ -4,7 +4,7 @@ import { Reveal } from "@/components/Reveal";
 
 export function CTASection() {
   return (
-    <section className="relative overflow-hidden">
+    <section className="cinematic-theme relative overflow-hidden">
       <img
         src={ctaBg}
         alt="Candlelit wedding venue glowing in the evening"

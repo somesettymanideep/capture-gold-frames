@@ -14,7 +14,7 @@ export function PageHero({
   crumb: string;
 }) {
   return (
-    <section className="relative flex h-[62vh] min-h-[420px] items-end overflow-hidden">
+    <section className="cinematic-theme relative flex h-[62vh] min-h-[420px] items-end overflow-hidden">
       <img
         src={image}
         alt={imageAlt}
