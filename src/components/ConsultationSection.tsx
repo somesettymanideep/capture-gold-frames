@@ -7,7 +7,7 @@ export function ConsultationSection() {
     <section id="consultation" className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
       <div className="grid items-stretch gap-12 lg:grid-cols-2 lg:gap-16">
         <Reveal kind="left">
-          <div className="relative h-full min-h-[420px] overflow-hidden">
+          <div className="cinematic-theme relative h-full min-h-[420px] overflow-hidden">
             <img
               src={svcPrewedding}
               alt="Couple photographed at golden hour in an open field"

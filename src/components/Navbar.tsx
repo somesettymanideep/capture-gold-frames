@@ -3,6 +3,7 @@ import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import logo from "@/assets/ub-capture-logo.png.asset.json";
 import { BrandLink } from "@/components/BrandButton";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { navLinks, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -27,8 +28,8 @@ export function Navbar() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-700",
         scrolled || open
-          ? "border-b border-border bg-black/90 backdrop-blur-xl"
-          : "bg-transparent",
+          ? "border-b border-border bg-background/92 backdrop-blur-xl"
+          : "cinematic-theme bg-transparent",
       )}
     >
       <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-3 lg:px-8">
@@ -66,22 +67,26 @@ export function Navbar() {
           <BrandLink to="/contact" size="sm">
             Book a Consultation
           </BrandLink>
+          <ThemeToggle />
         </nav>
 
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          className="justify-self-end p-2 text-gold lg:hidden"
-        >
-          {open ? <X className="size-6" /> : <Menu className="size-6" />}
-        </button>
+        <div className="flex items-center gap-2 justify-self-end lg:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            className="grid size-10 place-items-center rounded-[25px] text-gold"
+          >
+            {open ? <X className="size-6" /> : <Menu className="size-6" />}
+          </button>
+        </div>
       </div>
 
       <div
         className={cn(
-          "overflow-hidden border-t border-border/60 bg-black/95 transition-[max-height,opacity] duration-500 lg:hidden",
+          "overflow-hidden border-t border-border/60 bg-background/95 transition-[max-height,opacity] duration-500 lg:hidden",
           open ? "max-h-[26rem] opacity-100" : "max-h-0 opacity-0",
         )}
       >

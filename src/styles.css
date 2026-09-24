@@ -47,28 +47,29 @@
 
 :root {
   --radius: 0.25rem;
-  --background: oklch(0 0 0);
-  --foreground: oklch(1 0 0);
+  color-scheme: light;
+  --background: oklch(0.975 0.006 88);
+  --foreground: oklch(0.17 0.012 75);
   --ink: oklch(0.16 0 0);
-  --card: oklch(0.14 0 0);
-  --card-foreground: oklch(1 0 0);
-  --popover: oklch(0.12 0 0);
-  --popover-foreground: oklch(1 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.17 0.012 75);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.17 0.012 75);
   --gold: oklch(0.744 0.126 84.5);
   --gold-light: oklch(0.876 0.096 90.5);
   --gold-dark: oklch(0.512 0.104 79.5);
   --primary: var(--gold);
   --primary-foreground: oklch(0 0 0);
-  --secondary: oklch(0.2 0 0);
-  --secondary-foreground: oklch(1 0 0);
-  --muted: oklch(0.18 0 0);
-  --muted-foreground: oklch(0.86 0 0);
-  --accent: oklch(0.22 0 0);
-  --accent-foreground: var(--gold-light);
+  --secondary: oklch(0.93 0.012 85);
+  --secondary-foreground: oklch(0.2 0.01 75);
+  --muted: oklch(0.94 0.008 85);
+  --muted-foreground: oklch(0.43 0.015 75);
+  --accent: oklch(0.91 0.022 84);
+  --accent-foreground: var(--gold-dark);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 16%);
+  --border: oklch(0.22 0.015 75 / 16%);
+  --input: oklch(0.22 0.015 75 / 22%);
   --ring: var(--gold);
 
   --gradient-gold: linear-gradient(
@@ -89,6 +90,26 @@
 
 .dark {
   color-scheme: dark;
+  --background: oklch(0 0 0);
+  --foreground: oklch(1 0 0);
+  --card: oklch(0.14 0 0);
+  --card-foreground: oklch(1 0 0);
+  --popover: oklch(0.12 0 0);
+  --popover-foreground: oklch(1 0 0);
+  --secondary: oklch(0.2 0 0);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.18 0 0);
+  --muted-foreground: oklch(0.86 0 0);
+  --accent: oklch(0.22 0 0);
+  --accent-foreground: var(--gold-light);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+}
+
+.cinematic-theme {
+  --foreground: oklch(1 0 0);
+  --muted-foreground: oklch(0.86 0 0);
+  --border: oklch(1 0 0 / 15%);
 }
 
 @layer base {
@@ -106,6 +127,7 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
 
   h1,

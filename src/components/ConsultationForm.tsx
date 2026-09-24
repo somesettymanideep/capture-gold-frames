@@ -35,7 +35,7 @@ const empty: Values = {
 };
 
 const fieldClass =
-  "w-full border border-input bg-black/40 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 transition-colors focus:border-gold focus:outline-none";
+  "w-full border border-input bg-background/70 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 transition-colors focus:border-gold focus:outline-none";
 
 /**
  * Builds the enquiry payload. Swap `deliver` for an email/API call later —

@@ -5,7 +5,7 @@ import { navLinks, services, site, whatsappLink } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-black">
+    <footer className="border-t border-border bg-card">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 lg:grid-cols-4 lg:px-8 lg:py-20">
         <div>
           <img
