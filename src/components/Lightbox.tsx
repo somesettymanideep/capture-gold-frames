@@ -57,7 +57,7 @@ export function Lightbox({
           type="button"
           onClick={onClose}
           aria-label="Close viewer"
-          className="grid size-10 place-items-center border border-border text-foreground transition-colors hover:border-gold hover:text-gold"
+          className="grid size-10 place-items-center rounded-[25px] border border-border text-foreground transition-colors hover:border-gold hover:text-gold"
         >
           <X className="size-5" />
         </button>
@@ -68,7 +68,7 @@ export function Lightbox({
           type="button"
           onClick={() => onNavigate(index - 1)}
           aria-label="Previous photograph"
-          className="absolute left-2 z-10 grid size-11 place-items-center border border-border bg-black/60 text-foreground transition-colors hover:border-gold hover:text-gold lg:left-8"
+          className="absolute left-2 z-10 grid size-11 place-items-center rounded-[25px] border border-border bg-black/60 text-foreground transition-colors hover:border-gold hover:text-gold lg:left-8"
         >
           <ChevronLeft className="size-5" />
         </button>
@@ -90,7 +90,7 @@ export function Lightbox({
           type="button"
           onClick={() => onNavigate(index + 1)}
           aria-label="Next photograph"
-          className="absolute right-2 z-10 grid size-11 place-items-center border border-border bg-black/60 text-foreground transition-colors hover:border-gold hover:text-gold lg:right-8"
+          className="absolute right-2 z-10 grid size-11 place-items-center rounded-[25px] border border-border bg-black/60 text-foreground transition-colors hover:border-gold hover:text-gold lg:right-8"
         >
           <ChevronRight className="size-5" />
         </button>
