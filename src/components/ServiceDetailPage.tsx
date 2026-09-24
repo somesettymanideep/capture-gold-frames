@@ -191,7 +191,7 @@ export function ServiceDetailPage({ serviceId }: { serviceId: string }) {
   const related = serviceCatalogue.filter((service) => service.slug !== activeSlug).slice(0, 3);
 
   return (
-    <div className="dark-surface bg-ink pt-[68px] sm:pt-[80px]">
+    <div className="dark-surface overflow-x-clip bg-ink pt-[68px] sm:pt-[80px]">
       <MobileServiceMenu activeSlug={activeSlug} />
       <div className="mx-auto max-w-[1512px] px-4 py-8 sm:px-6 sm:py-10 lg:px-10 lg:py-14">
         <div className="mx-auto max-w-[1440px] border-x border-gold/25">
