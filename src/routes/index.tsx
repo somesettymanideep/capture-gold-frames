@@ -51,7 +51,7 @@ function Index() {
         <div className="mt-14 text-center">
           <Link
             to="/portfolio"
-            className="group inline-flex items-center gap-3 text-[0.7rem] tracking-[0.24em] text-gold uppercase"
+            className="group inline-flex items-center gap-3 text-[0.7rem] tracking-[0.24em] text-gold-contrast uppercase transition-colors hover:text-foreground focus-visible:text-foreground"
           >
             View Complete Portfolio
             <ArrowRight className="size-4 transition-transform duration-500 group-hover:translate-x-1.5" />

@@ -72,7 +72,7 @@
   --destructive-foreground: oklch(1 0 0);
   --border: oklch(0.22 0.015 75 / 16%);
   --input: oklch(0.22 0.015 75 / 22%);
-  --ring: var(--gold);
+  --ring: var(--gold-contrast);
 
   --gradient-gold: linear-gradient(
     135deg,
@@ -130,6 +130,7 @@
   --foreground: oklch(1 0 0);
   --muted-foreground: oklch(0.86 0 0);
   --border: oklch(1 0 0 / 15%);
+  --gold-contrast: var(--gold);
   color: var(--foreground);
 }
 
@@ -137,6 +138,7 @@
   --foreground: oklch(1 0 0);
   --muted-foreground: oklch(0.82 0 0);
   --border: oklch(1 0 0 / 15%);
+  --gold-contrast: var(--gold);
   color: var(--foreground);
 }
 
@@ -351,5 +353,10 @@
     opacity: 1;
     transform: none;
     transition: none;
+  }
+  .theme-transition,
+  .theme-transition body,
+  .theme-transition body * {
+    transition-duration: 0.01ms;
   }
 }

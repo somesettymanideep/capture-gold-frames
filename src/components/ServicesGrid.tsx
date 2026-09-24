@@ -59,7 +59,7 @@ export function ServicesGrid() {
                     </p>
                     <Link
                       to="/services"
-                      className="mt-6 inline-flex items-center gap-2 text-[0.68rem] tracking-[0.24em] text-gold uppercase"
+                      className="mt-6 inline-flex items-center gap-2 text-[0.68rem] tracking-[0.24em] text-gold-contrast uppercase transition-colors hover:text-foreground focus-visible:text-foreground"
                     >
                       Explore Service
                       <ArrowRight className="size-4 transition-transform duration-500 group-hover:translate-x-1.5" />

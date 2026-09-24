@@ -69,7 +69,7 @@ function ContactPage() {
           {cards.map(({ Icon, label, value, href }, i) => {
             const body = (
               <>
-                <span className="grid size-11 place-items-center border border-gold/45 text-gold">
+                 <span className="grid size-11 place-items-center border border-gold/45 text-gold-contrast">
                   <Icon className="size-4" strokeWidth={1.5} />
                 </span>
                 <span className="mt-6 block text-[0.62rem] tracking-[0.26em] text-muted-foreground uppercase">

@@ -46,8 +46,8 @@ export function PortfolioGallery({
             className={cn(
                "rounded-[25px] border px-5 py-2.5 text-[0.65rem] tracking-[0.22em] uppercase transition-all duration-500 focus-visible:border-gold focus-visible:text-gold-contrast",
               filter === category
-                ? "border-gold bg-gold/12 text-gold"
-                : "border-border text-muted-foreground hover:border-gold/60 hover:text-gold",
+                 ? "border-gold bg-gold/12 text-gold-contrast"
+                 : "border-border text-muted-foreground hover:border-gold/60 hover:bg-accent hover:text-gold-contrast",
             )}
           >
             {category}
