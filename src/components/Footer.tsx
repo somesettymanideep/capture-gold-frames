@@ -25,13 +25,13 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="text-xs tracking-[0.28em] text-gold uppercase">Quick Links</h3>
+          <h3 className="text-xs tracking-[0.28em] text-gold-contrast uppercase">Quick Links</h3>
           <ul className="mt-6 space-y-3">
             {navLinks.map((link) => (
               <li key={link.to}>
                 <Link
                   to={link.to}
-                  className="text-sm text-muted-foreground transition-colors hover:text-gold"
+                  className="text-sm text-muted-foreground transition-colors hover:text-gold-contrast focus-visible:text-gold-contrast"
                 >
                   {link.label}
                 </Link>
@@ -41,13 +41,13 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="text-xs tracking-[0.28em] text-gold uppercase">Services</h3>
+          <h3 className="text-xs tracking-[0.28em] text-gold-contrast uppercase">Services</h3>
           <ul className="mt-6 space-y-3">
             {services.slice(0, 5).map((service) => (
               <li key={service.key}>
                 <Link
                   to="/services"
-                  className="text-sm text-muted-foreground transition-colors hover:text-gold"
+                  className="text-sm text-muted-foreground transition-colors hover:text-gold-contrast focus-visible:text-gold-contrast"
                 >
                   {service.title}
                 </Link>
@@ -57,11 +57,11 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="text-xs tracking-[0.28em] text-gold uppercase">Contact</h3>
+          <h3 className="text-xs tracking-[0.28em] text-gold-contrast uppercase">Contact</h3>
           <ul className="mt-6 space-y-4 text-sm text-muted-foreground">
             <li>
-              <a href={site.phoneHref} className="flex gap-3 transition-colors hover:text-gold">
-                <Phone className="mt-0.5 size-4 shrink-0 text-gold" />
+               <a href={site.phoneHref} className="flex gap-3 transition-colors hover:text-gold-contrast">
+                 <Phone className="mt-0.5 size-4 shrink-0 text-gold-contrast" />
                 {site.phone}
               </a>
             </li>
@@ -70,23 +70,23 @@ export function Footer() {
                 href={whatsappLink("Hello UB Capture Photography, I would like to know more.")}
                 target="_blank"
                 rel="noreferrer"
-                className="flex gap-3 transition-colors hover:text-gold"
+                 className="flex gap-3 transition-colors hover:text-gold-contrast"
               >
-                <MessageCircle className="mt-0.5 size-4 shrink-0 text-gold" />
+                 <MessageCircle className="mt-0.5 size-4 shrink-0 text-gold-contrast" />
                 WhatsApp
               </a>
             </li>
             <li>
               <a
                 href={`mailto:${site.email}`}
-                className="flex gap-3 transition-colors hover:text-gold"
+                 className="flex gap-3 transition-colors hover:text-gold-contrast"
               >
-                <Mail className="mt-0.5 size-4 shrink-0 text-gold" />
+                 <Mail className="mt-0.5 size-4 shrink-0 text-gold-contrast" />
                 {site.email}
               </a>
             </li>
             <li className="flex gap-3">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-gold" />
+               <MapPin className="mt-0.5 size-4 shrink-0 text-gold-contrast" />
               {site.location}
             </li>
           </ul>
@@ -108,7 +108,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={label}
-                className="grid size-10 place-items-center border border-border text-foreground/70 transition-all duration-500 hover:border-gold hover:text-gold"
+                 className="grid size-10 place-items-center rounded-[25px] border border-border text-foreground/70 transition-all duration-500 hover:border-gold hover:bg-accent hover:text-gold-contrast focus-visible:text-gold-contrast"
               >
                 <Icon className="size-4" />
               </a>

@@ -83,7 +83,7 @@ function AboutPage() {
                   (pillar) => (
                     <span
                       key={pillar}
-                      className="border border-border px-3 py-2.5 text-center text-[0.6rem] tracking-[0.2em] text-gold-light uppercase"
+                       className="border border-border px-3 py-2.5 text-center text-[0.6rem] tracking-[0.2em] text-gold-contrast uppercase dark:text-gold-light"
                     >
                       {pillar}
                     </span>
@@ -142,7 +142,7 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-ink">
+      <section className="dark-surface border-y border-border bg-ink">
         <div className="mx-auto max-w-5xl px-5 py-24 lg:px-8 lg:py-32">
           <SectionHeading eyebrow="Milestones" title="Our Journey" />
           <ol className="relative mt-16 border-l border-border pl-8 sm:pl-12">

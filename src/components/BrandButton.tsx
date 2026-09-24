@@ -8,10 +8,10 @@ export const brandButton = cva(
   {
     variants: {
       variant: {
-        gold: "bg-gold-gradient text-black hover:shadow-[var(--shadow-gold)] hover:brightness-110",
+        gold: "bg-gold-gradient text-primary-foreground hover:shadow-[var(--shadow-gold)] hover:brightness-110",
         outline:
-          "border border-gold/50 text-gold-light hover:border-gold hover:bg-gold/10",
-        ghost: "text-foreground/80 hover:text-gold",
+          "border border-gold/60 text-gold-contrast cinematic-theme:text-gold-light hover:border-gold hover:bg-gold/10 hover:text-gold-contrast cinematic-theme:hover:text-gold-light",
+        ghost: "text-foreground/80 hover:bg-accent hover:text-gold-contrast",
       },
       size: {
         md: "px-7 py-3.5",

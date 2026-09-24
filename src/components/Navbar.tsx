@@ -45,7 +45,7 @@ export function Navbar() {
             <span className="block truncate font-[family-name:var(--font-display)] text-sm tracking-[0.18em] text-foreground uppercase sm:text-base">
               UB Capture
             </span>
-            <span className="block text-[0.6rem] tracking-[0.34em] text-gold uppercase">
+            <span className="block text-[0.6rem] tracking-[0.34em] text-gold-contrast uppercase">
               {site.tagline}
             </span>
           </span>
@@ -57,9 +57,9 @@ export function Navbar() {
               key={link.to}
               to={link.to}
               activeOptions={{ exact: link.to === "/" }}
-              activeProps={{ className: "text-gold" }}
+              activeProps={{ className: "text-gold-contrast" }}
               inactiveProps={{ className: "text-foreground/75" }}
-              className="relative text-[0.7rem] tracking-[0.22em] uppercase transition-colors duration-300 after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-gold after:transition-transform after:duration-500 hover:text-gold hover:after:origin-left hover:after:scale-x-100"
+              className="relative text-[0.7rem] tracking-[0.22em] uppercase transition-colors duration-300 after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-gold after:transition-transform after:duration-500 hover:text-gold-contrast hover:after:origin-left hover:after:scale-x-100 focus-visible:text-gold-contrast"
             >
               {link.label}
             </Link>
@@ -77,7 +77,7 @@ export function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            className="grid size-10 place-items-center rounded-[25px] text-gold"
+            className="grid size-10 place-items-center rounded-[25px] text-gold-contrast transition-colors hover:bg-accent"
           >
             {open ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>
@@ -96,10 +96,10 @@ export function Navbar() {
               key={link.to}
               to={link.to}
               activeOptions={{ exact: link.to === "/" }}
-              activeProps={{ className: "text-gold" }}
+              activeProps={{ className: "text-gold-contrast" }}
               inactiveProps={{ className: "text-foreground/80" }}
               style={{ transitionDelay: `${i * 40}ms` }}
-              className="border-b border-border/50 py-4 text-xs tracking-[0.24em] uppercase transition-colors hover:text-gold"
+              className="border-b border-border/50 py-4 text-xs tracking-[0.24em] uppercase transition-colors hover:text-gold-contrast focus-visible:text-gold-contrast"
             >
               {link.label}
             </Link>

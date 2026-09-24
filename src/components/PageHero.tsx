@@ -24,7 +24,7 @@ export function PageHero({
         decoding="async"
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-black/50" />
+      <div className="image-overlay-gradient absolute inset-0" />
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-16 lg:px-8 lg:pb-20">
         <nav aria-label="Breadcrumb" className="text-[0.65rem] tracking-[0.28em] uppercase">
           <Link to="/" className="text-muted-foreground transition-colors hover:text-gold">
@@ -33,7 +33,7 @@ export function PageHero({
           <span className="mx-2 text-gold">/</span>
           <span className="text-gold">{crumb}</span>
         </nav>
-        <h1 className="animate-fade-up mt-6 text-4xl tracking-tight sm:text-5xl md:text-6xl">
+        <h1 className="animate-fade-up mt-6 text-4xl tracking-tight text-foreground sm:text-5xl md:text-6xl">
           {title}
         </h1>
         <div className="animate-gold-sweep mt-6 h-px w-24 bg-gold" />

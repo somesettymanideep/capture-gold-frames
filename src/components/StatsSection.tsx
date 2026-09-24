@@ -69,7 +69,7 @@ export function StatsSection() {
   }, []);
 
   return (
-    <section ref={ref} className="border-y border-border bg-ink">
+    <section ref={ref} className="dark-surface border-y border-border bg-ink">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:px-8 lg:py-20">
         {stats.map((stat) => (
           <StatItem key={stat.label} {...stat} active={active} />

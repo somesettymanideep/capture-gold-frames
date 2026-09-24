@@ -69,7 +69,7 @@ function ContactPage() {
           {cards.map(({ Icon, label, value, href }, i) => {
             const body = (
               <>
-                <span className="grid size-11 place-items-center border border-gold/45 text-gold">
+                 <span className="grid size-11 place-items-center border border-gold/45 text-gold-contrast">
                   <Icon className="size-4" strokeWidth={1.5} />
                 </span>
                 <span className="mt-6 block text-[0.62rem] tracking-[0.26em] text-muted-foreground uppercase">
@@ -120,7 +120,7 @@ function ContactPage() {
         </div>
       </section>
 
-      <section className="border-t border-border bg-ink">
+      <section className="dark-surface border-t border-border bg-ink">
         <div className="mx-auto max-w-7xl px-5 pt-20 lg:px-8">
           <SectionHeading eyebrow="Studio" title="Find Us" />
         </div>

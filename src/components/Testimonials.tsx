@@ -18,7 +18,7 @@ export function Testimonials() {
     setIndex(((next % testimonials.length) + testimonials.length) % testimonials.length);
 
   return (
-    <section className="border-y border-border bg-ink">
+    <section className="dark-surface border-y border-border bg-ink">
       <div className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
         <SectionHeading eyebrow="Testimonials" title="Stories From Our Clients" />
 
@@ -56,7 +56,7 @@ export function Testimonials() {
               type="button"
               onClick={() => go(index - 1)}
               aria-label="Previous testimonial"
-              className="grid size-10 place-items-center rounded-[25px] border border-border text-foreground/80 transition-colors hover:border-gold hover:text-gold"
+               className="grid size-10 place-items-center rounded-[25px] border border-border text-foreground/80 transition-colors hover:border-gold hover:bg-foreground/10 hover:text-gold focus-visible:text-gold"
             >
               <ChevronLeft className="size-4" />
             </button>
@@ -78,7 +78,7 @@ export function Testimonials() {
               type="button"
               onClick={() => go(index + 1)}
               aria-label="Next testimonial"
-              className="grid size-10 place-items-center rounded-[25px] border border-border text-foreground/80 transition-colors hover:border-gold hover:text-gold"
+               className="grid size-10 place-items-center rounded-[25px] border border-border text-foreground/80 transition-colors hover:border-gold hover:bg-foreground/10 hover:text-gold focus-visible:text-gold"
             >
               <ChevronRight className="size-4" />
             </button>

@@ -17,7 +17,7 @@ export function ConsultationSection() {
               decoding="async"
               className="absolute inset-0 h-full w-full object-cover"
             />
-            <div className="absolute inset-0 bg-black/72" />
+            <div className="image-overlay-strong absolute inset-0" />
             <div className="relative z-10 flex h-full flex-col justify-end p-8 sm:p-12">
               <p className="label-eyebrow">Consultation</p>
               <h2 className="mt-5 text-3xl leading-tight tracking-tight sm:text-4xl">

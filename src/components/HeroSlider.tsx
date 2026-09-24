@@ -59,7 +59,7 @@ export function HeroSlider() {
             )}
           />
           <div className="cinematic-overlay absolute inset-0" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40" />
+          <div className="image-overlay-gradient absolute inset-0 opacity-55" />
         </div>
       ))}
 
