@@ -58,7 +58,8 @@ export function ServicesGrid() {
                       {service.short}
                     </p>
                     <Link
-                      to="/services"
+                      to="/services/$serviceId"
+                      params={{ serviceId: service.key }}
                       className="mt-6 inline-flex items-center gap-2 text-[0.68rem] tracking-[0.24em] text-gold-contrast uppercase transition-colors hover:text-foreground focus-visible:text-foreground"
                     >
                       Explore Service
