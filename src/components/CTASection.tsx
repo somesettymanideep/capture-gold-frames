@@ -14,7 +14,7 @@ export function CTASection() {
         decoding="async"
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <div className="absolute inset-0 bg-black/78" />
+      <div className="image-overlay-strong absolute inset-0" />
       <div className="gold-animated-border absolute inset-x-0 top-0 h-px" />
       <div className="gold-animated-border absolute inset-x-0 bottom-0 h-px" />
 

@@ -38,6 +38,7 @@
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
   --color-gold: var(--gold);
+  --color-gold-contrast: var(--gold-contrast);
   --color-gold-light: var(--gold-light);
   --color-gold-dark: var(--gold-dark);
   --color-ink: var(--ink);
@@ -56,10 +57,11 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.17 0.012 75);
   --gold: oklch(0.744 0.126 84.5);
+  --gold-contrast: oklch(0.48 0.105 79.5);
   --gold-light: oklch(0.876 0.096 90.5);
   --gold-dark: oklch(0.512 0.104 79.5);
   --primary: var(--gold);
-  --primary-foreground: oklch(0 0 0);
+  --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.93 0.012 85);
   --secondary-foreground: oklch(0.2 0.01 75);
   --muted: oklch(0.94 0.008 85);
@@ -86,6 +88,14 @@
     oklch(0 0 0 / 62%) 45%,
     oklch(0 0 0 / 35%) 100%
   );
+  --overlay-image: oklch(0 0 0 / 58%);
+  --overlay-image-strong: oklch(0 0 0 / 76%);
+  --overlay-image-gradient: linear-gradient(
+    to top,
+    oklch(0 0 0 / 92%) 0%,
+    oklch(0 0 0 / 55%) 48%,
+    oklch(0 0 0 / 38%) 100%
+  );
 }
 
 .dark {
@@ -104,12 +114,30 @@
   --accent-foreground: var(--gold-light);
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 16%);
+  --gold-contrast: var(--gold);
+  --primary-foreground: oklch(0 0 0);
+  --overlay-image: oklch(0 0 0 / 64%);
+  --overlay-image-strong: oklch(0 0 0 / 80%);
+  --overlay-image-gradient: linear-gradient(
+    to top,
+    oklch(0 0 0 / 94%) 0%,
+    oklch(0 0 0 / 62%) 48%,
+    oklch(0 0 0 / 44%) 100%
+  );
 }
 
 .cinematic-theme {
   --foreground: oklch(1 0 0);
   --muted-foreground: oklch(0.86 0 0);
   --border: oklch(1 0 0 / 15%);
+  color: var(--foreground);
+}
+
+.dark-surface {
+  --foreground: oklch(1 0 0);
+  --muted-foreground: oklch(0.82 0 0);
+  --border: oklch(1 0 0 / 15%);
+  color: var(--foreground);
 }
 
 @layer base {
@@ -127,7 +155,15 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
-    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  :where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  :where(a, button, input, select, textarea) {
+    -webkit-tap-highlight-color: transparent;
   }
 
   h1,
@@ -140,7 +176,7 @@
 
   ::selection {
     background: var(--gold);
-    color: #000;
+    color: var(--primary-foreground);
   }
 }
 
@@ -178,6 +214,26 @@
 
 @utility cinematic-overlay {
   background: var(--overlay-cinematic);
+}
+
+@utility image-overlay {
+  background: var(--overlay-image);
+}
+
+@utility image-overlay-strong {
+  background: var(--overlay-image-strong);
+}
+
+@utility image-overlay-gradient {
+  background: var(--overlay-image-gradient);
+}
+
+.theme-transition,
+.theme-transition body,
+.theme-transition body * {
+  transition-property: color, background-color, border-color, box-shadow, fill, stroke, opacity;
+  transition-duration: 380ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @utility glass-panel {

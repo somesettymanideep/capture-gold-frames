@@ -29,7 +29,7 @@ function NotFoundComponent() {
         <div className="mt-8">
           <Link
             to="/"
-            className="bg-gold-gradient inline-flex items-center justify-center px-6 py-3 text-[0.7rem] tracking-[0.22em] text-black uppercase"
+            className="bg-gold-gradient inline-flex items-center justify-center rounded-[25px] px-6 py-3 text-[0.7rem] tracking-[0.22em] text-primary-foreground uppercase transition-[filter,box-shadow] hover:brightness-110 hover:shadow-[var(--shadow-gold)]"
           >
             Go home
           </Link>
@@ -59,13 +59,13 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
               router.invalidate();
               reset();
             }}
-            className="bg-gold-gradient inline-flex items-center justify-center px-6 py-3 text-[0.7rem] tracking-[0.22em] text-black uppercase"
+            className="bg-gold-gradient inline-flex items-center justify-center rounded-[25px] px-6 py-3 text-[0.7rem] tracking-[0.22em] text-primary-foreground uppercase transition-[filter,box-shadow] hover:brightness-110 hover:shadow-[var(--shadow-gold)]"
           >
             Try again
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center border border-gold/50 px-6 py-3 text-[0.7rem] tracking-[0.22em] text-gold uppercase"
+            className="inline-flex items-center justify-center rounded-[25px] border border-gold/50 px-6 py-3 text-[0.7rem] tracking-[0.22em] text-gold-contrast uppercase transition-colors hover:bg-accent"
           >
             Go home
           </a>

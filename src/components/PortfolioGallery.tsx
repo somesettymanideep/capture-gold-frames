@@ -44,7 +44,7 @@ export function PortfolioGallery({
               setOpen(null);
             }}
             className={cn(
-              "rounded-[25px] border px-5 py-2.5 text-[0.65rem] tracking-[0.22em] uppercase transition-all duration-500",
+               "rounded-[25px] border px-5 py-2.5 text-[0.65rem] tracking-[0.22em] uppercase transition-all duration-500 focus-visible:border-gold focus-visible:text-gold-contrast",
               filter === category
                 ? "border-gold bg-gold/12 text-gold"
                 : "border-border text-muted-foreground hover:border-gold/60 hover:text-gold",
@@ -90,8 +90,8 @@ export function PortfolioGallery({
                   masonry ? "h-full min-h-[240px]" : "aspect-[4/5] h-full",
                 )}
               />
-              <span className="absolute inset-0 bg-black/55 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-              <span className="absolute inset-0 flex flex-col items-center justify-center gap-3 opacity-0 transition-all duration-500 group-hover:opacity-100">
+               <span className="image-overlay absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
+               <span className="absolute inset-0 flex flex-col items-center justify-center gap-3 opacity-0 transition-all duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
                 <span className="grid size-12 place-items-center border border-gold/60 text-gold">
                   <Camera className="size-5" strokeWidth={1.4} />
                 </span>

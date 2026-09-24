@@ -47,8 +47,8 @@ export function ServicesGrid() {
                       decoding="async"
                       className="h-56 w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent" />
-                    <span className="absolute bottom-4 left-4 grid size-10 place-items-center border border-gold/50 bg-black/60 text-gold">
+                    <div className="image-overlay-gradient absolute inset-0 opacity-70" />
+                    <span className="dark-surface absolute bottom-4 left-4 grid size-10 place-items-center border border-gold/50 bg-ink/60 text-gold">
                       <Icon className="size-4" strokeWidth={1.4} />
                     </span>
                   </div>

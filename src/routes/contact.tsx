@@ -120,7 +120,7 @@ function ContactPage() {
         </div>
       </section>
 
-      <section className="border-t border-border bg-ink">
+      <section className="dark-surface border-t border-border bg-ink">
         <div className="mx-auto max-w-7xl px-5 pt-20 lg:px-8">
           <SectionHeading eyebrow="Studio" title="Find Us" />
         </div>
