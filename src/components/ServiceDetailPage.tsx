@@ -191,9 +191,10 @@ export function ServiceDetailPage({ serviceId }: { serviceId: string }) {
   const related = serviceCatalogue.filter((service) => service.slug !== activeSlug).slice(0, 3);
 
   return (
-    <div className="dark-surface bg-ink pt-[68px] sm:pt-[80px]">
+    <div className="dark-surface overflow-x-clip bg-ink pt-[68px] sm:pt-[80px]">
       <MobileServiceMenu activeSlug={activeSlug} />
-      <div className="mx-auto max-w-[1440px] border-x border-gold/25">
+      <div className="mx-auto max-w-[1512px] px-4 py-8 sm:px-6 sm:py-10 lg:px-10 lg:py-14">
+        <div className="mx-auto max-w-[1440px] border-x border-gold/25">
         <div className="grid items-start lg:grid-cols-[minmax(0,3.22fr)_minmax(285px,1fr)]">
           <article className="min-w-0 border-gold/25 lg:border-r">
             <ServiceSlider title={title} activeImage={active.image} serviceNumber={serviceNumber} />
@@ -299,6 +300,7 @@ export function ServiceDetailPage({ serviceId }: { serviceId: string }) {
               <div className="mt-6"><ConsultationActions compact /></div>
             </div>
           </aside>
+          </div>
         </div>
       </div>
     </div>
