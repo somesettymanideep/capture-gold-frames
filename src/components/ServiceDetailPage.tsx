@@ -106,7 +106,7 @@ function ServiceSlider({ title }: { title: string }) {
 
   return (
     <section
-      className="service-slider cinematic-theme relative aspect-[4/5] min-h-[580px] overflow-hidden sm:aspect-[16/10] lg:min-h-0"
+      className="service-slider cinematic-theme relative h-[580px] w-full overflow-hidden sm:h-auto sm:aspect-[16/10]"
       aria-label={`${title} gallery`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
