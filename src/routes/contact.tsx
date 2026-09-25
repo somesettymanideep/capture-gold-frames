@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Clock3, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import ctaBg from "@/assets/cta-bg.jpg";
+import formBg from "@/assets/form-bg.png.asset.json";
 import galTwo from "@/assets/gal-2.jpg";
 import heroTwo from "@/assets/hero-2.jpg";
 import logo from "@/assets/ub-capture-logo.png.asset.json";
@@ -137,12 +137,12 @@ function ContactPage() {
 
       <section className="dark-surface relative overflow-hidden bg-ink">
         <img
-          src={ctaBg}
-          alt="Photographer creating a portrait at sunset"
-          width={1920}
-          height={1088}
+          src={formBg.url}
+          alt="UB Capture photographer shooting a mountain sunset scene"
+          width={1536}
+          height={1024}
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover opacity-30"
+          className="absolute inset-0 h-full w-full object-cover object-[70%_center] opacity-40"
         />
         <div className="image-overlay-strong absolute inset-0" />
         <div className="service-grain pointer-events-none absolute inset-0" />
