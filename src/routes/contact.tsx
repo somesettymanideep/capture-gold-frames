@@ -142,10 +142,9 @@ function ContactPage() {
           width={1536}
           height={1024}
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover object-[70%_center] opacity-40"
+          className="absolute inset-0 h-full w-full object-cover object-[70%_center]"
         />
-        <div className="image-overlay-strong absolute inset-0" />
-        <div className="service-grain pointer-events-none absolute inset-0" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/50 to-ink/25" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 lg:grid-cols-[0.78fr_1.22fr] lg:px-8 lg:py-24">
           <Reveal kind="left">
             <div className="max-w-md lg:pr-10">
