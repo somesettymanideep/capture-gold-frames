@@ -1,4 +1,4 @@
-import { Phone } from "lucide-react";
+import { Phone, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -61,10 +61,12 @@ export function ConsultationForm({
   submitLabel = "Request a Consultation",
   serviceLabel = "Event Type",
   className,
+  showPrivacyNote = false,
 }: {
   submitLabel?: string;
   serviceLabel?: string;
   className?: string;
+  showPrivacyNote?: boolean;
 }) {
   const [values, setValues] = useState<Values>(empty);
   const [errors, setErrors] = useState<Errors>({});
@@ -177,12 +179,20 @@ export function ConsultationForm({
       </Field>
 
       <div className="flex flex-wrap gap-4 pt-2">
-        <BrandButton type="submit">{submitLabel}</BrandButton>
-        <BrandAnchor href={site.phoneHref} variant="outline">
+        <BrandButton type="submit" className="min-h-12 flex-1 sm:flex-none">
+          {submitLabel}
+        </BrandButton>
+        <BrandAnchor href={site.phoneHref} variant="outline" className="min-h-12 flex-1 sm:flex-none">
           <Phone className="size-4" />
           Call Now
         </BrandAnchor>
       </div>
+      {showPrivacyNote ? (
+        <p className="flex items-center gap-2 text-xs text-muted-foreground">
+          <ShieldCheck className="size-4 shrink-0 text-gold-contrast" strokeWidth={1.5} />
+          We respect your privacy. Your details are safe with us.
+        </p>
+      ) : null}
     </form>
   );
 }
