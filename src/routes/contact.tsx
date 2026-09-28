@@ -87,11 +87,11 @@ function ContactPage() {
               </nav>
               <p className="label-eyebrow mb-4">Contact Us</p>
               <h1 className="max-w-xl text-5xl leading-[0.98] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-                Let&apos;s Create <span className="text-gold-gradient italic">Something Beautiful</span>
+                Let's Create <span className="text-gold-gradient italic">Something Beautiful</span>
               </h1>
               <p className="mt-7 max-w-lg text-sm leading-7 text-muted-foreground sm:text-base">
-                Have an event, a special moment or a creative project in mind? We&apos;d love to hear
-                from you. Get in touch with us and let&apos;s turn your vision into timeless memories.
+                Have an event, a special moment or a creative project in mind? We'd love to hear
+                from you. Get in touch with us and let's turn your vision into timeless memories.
               </p>
             </div>
           </Reveal>
@@ -156,13 +156,14 @@ function ContactPage() {
             </div>
           </Reveal>
           <Reveal kind="right">
+            <div className="max-w-md lg:pl-10">
               <p className="label-eyebrow">Get In Touch</p>
               <h2 className="mt-5 text-4xl leading-[1.06] tracking-tight text-foreground sm:text-5xl">
                 Tell Us About <br />Your <span className="text-gold-gradient italic">Moment</span>
               </h2>
               <div className="mt-7 h-px w-24 bg-gold" />
               <p className="mt-7 text-sm leading-7 text-muted-foreground sm:text-base">
-                Share a few details and we&apos;ll get back to you with availability, packages and a
+                Share a few details and we'll get back to you with availability, packages and a
                 plan tailored to your day. Prefer to talk? Call us or continue the conversation on
                 WhatsApp.
               </p>
@@ -172,15 +173,6 @@ function ContactPage() {
                   Your Story.<br />Our Passion.
                 </p>
               </div>
-            </div>
-          </Reveal>
-          <Reveal kind="right">
-            <div className="bg-card p-6 text-card-foreground shadow-2xl sm:p-10 lg:p-12">
-              <ConsultationForm
-                submitLabel="Send Enquiry"
-                serviceLabel="Service"
-                showPrivacyNote
-              />
             </div>
           </Reveal>
         </div>
