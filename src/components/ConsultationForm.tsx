@@ -1,4 +1,4 @@
-import { Phone, ShieldCheck } from "lucide-react";
+import { ChevronDown, Phone, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -97,6 +97,10 @@ export function ConsultationForm({
 
   return (
     <form onSubmit={onSubmit} className={cn("space-y-5", className)} noValidate>
+      <div className="mb-2 flex items-center gap-4">
+        <p className="label-eyebrow">Enquiry Form</p>
+        <span className="h-px flex-1 bg-gold/40" />
+      </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Full Name" error={errors.name}>
           <input
@@ -133,19 +137,22 @@ export function ConsultationForm({
 
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label={serviceLabel} error={errors.eventType}>
-          <select
-            className={fieldClass}
-            value={values.eventType}
-            onChange={(e) => set("eventType", e.target.value)}
-          >
-            <option value="">Select an option</option>
-            {services.map((service) => (
-              <option key={service.key} value={service.title}>
-                {service.title}
-              </option>
-            ))}
-            <option value="Other">Other</option>
-          </select>
+          <div className="relative">
+            <select
+              className={cn(fieldClass, "appearance-none pr-11")}
+              value={values.eventType}
+              onChange={(e) => set("eventType", e.target.value)}
+            >
+              <option value="">Select an option</option>
+              {services.map((service) => (
+                <option key={service.key} value={service.title}>
+                  {service.title}
+                </option>
+              ))}
+              <option value="Other">Other</option>
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-gold-contrast" strokeWidth={1.5} />
+          </div>
         </Field>
         <Field label="Event Date" error={errors.eventDate}>
           <input
