@@ -89,10 +89,6 @@ function ContactPage() {
               <h1 className="max-w-xl text-5xl leading-[0.98] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
                 Let's Create <span className="text-gold-gradient italic">Something Beautiful</span>
               </h1>
-              <p className="mt-7 max-w-lg text-sm leading-7 text-muted-foreground sm:text-base">
-                Have an event, a special moment or a creative project in mind? We'd love to hear
-                from you. Get in touch with us and let's turn your vision into timeless memories.
-              </p>
             </div>
           </Reveal>
         </div>
@@ -144,7 +140,6 @@ function ContactPage() {
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover object-[70%_center]"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/25 via-ink/55 to-ink/90" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 lg:grid-cols-[1.22fr_0.78fr] lg:px-8 lg:py-24">
           <Reveal kind="left">
             <div className="bg-card p-6 text-card-foreground shadow-2xl sm:p-10 lg:p-12">
