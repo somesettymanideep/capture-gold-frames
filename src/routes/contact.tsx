@@ -64,7 +64,7 @@ const cards = [
 function ContactPage() {
   return (
     <div className="overflow-x-clip">
-      <section className="cinematic-theme relative min-h-[350px] overflow-hidden pt-28">
+      <section className="cinematic-theme relative min-h-[350px] overflow-hidden pt-24">
         <img
           src={heroTwo}
           alt="Elegant couple photographed at dusk with a city skyline"
@@ -75,18 +75,18 @@ function ContactPage() {
         />
         <div className="cinematic-overlay absolute inset-0" />
         <div className="service-grain pointer-events-none absolute inset-0" />
-        <div className="relative z-10 mx-auto flex max-w-7xl items-end px-5 pb-10 lg:px-8">
+        <div className="relative z-10 mx-auto flex max-w-7xl items-end px-5 pb-8 lg:px-8">
           <Reveal kind="up">
             <div className="max-w-2xl">
-              <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-3 text-[0.62rem] tracking-[0.28em] uppercase">
+              <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-3 text-[0.62rem] tracking-[0.28em] uppercase">
                 <Link to="/" className="text-muted-foreground transition-colors hover:text-gold-contrast">
                   Home
                 </Link>
                 <span className="h-px w-7 bg-gold" />
                 <span className="text-gold-contrast">Contact Us</span>
               </nav>
-              <p className="label-eyebrow mb-4">Contact Us</p>
-              <h1 className="max-w-xl text-5xl leading-[0.98] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+              <p className="label-eyebrow mb-2">Contact Us</p>
+              <h1 className="max-w-2xl text-4xl leading-[0.98] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
                 Let's Create <span className="text-gold-gradient italic">Something Beautiful</span>
               </h1>
             </div>
