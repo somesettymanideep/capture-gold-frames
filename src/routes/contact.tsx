@@ -64,7 +64,7 @@ const cards = [
 function ContactPage() {
   return (
     <div className="overflow-x-clip">
-      <section className="cinematic-theme relative min-h-[560px] overflow-hidden pt-28 sm:min-h-[620px] lg:min-h-[570px]">
+      <section className="cinematic-theme relative min-h-[350px] overflow-hidden pt-28">
         <img
           src={heroTwo}
           alt="Elegant couple photographed at dusk with a city skyline"
@@ -75,10 +75,10 @@ function ContactPage() {
         />
         <div className="cinematic-overlay absolute inset-0" />
         <div className="service-grain pointer-events-none absolute inset-0" />
-        <div className="relative z-10 mx-auto flex min-h-[440px] max-w-7xl items-end px-5 pb-16 lg:px-8 lg:pb-20">
+        <div className="relative z-10 mx-auto flex max-w-7xl items-end px-5 pb-10 lg:px-8">
           <Reveal kind="up">
             <div className="max-w-2xl">
-              <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-3 text-[0.62rem] tracking-[0.28em] uppercase">
+              <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-3 text-[0.62rem] tracking-[0.28em] uppercase">
                 <Link to="/" className="text-muted-foreground transition-colors hover:text-gold-contrast">
                   Home
                 </Link>
