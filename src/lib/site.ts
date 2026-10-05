@@ -1,3 +1,5 @@
+import galBaby from "@/assets/gal-baby.jpg.asset.json";
+import galBirthday from "@/assets/gal-birthday.jpg.asset.json";
 import heroOne from "@/assets/hero-1.jpg";
 import heroTwo from "@/assets/hero-2.jpg";
 import heroThree from "@/assets/hero-3.jpg";
