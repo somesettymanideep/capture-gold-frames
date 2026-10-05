@@ -3,6 +3,7 @@ import galBirthday from "@/assets/gal-birthday.jpg.asset.json";
 import heroWedding from "@/assets/hero-wedding.jpg.asset.json";
 import heroPalace from "@/assets/hero-palace.jpg.asset.json";
 import heroCouple from "@/assets/hero-couple.jpg.asset.json";
+import heroBridePortrait from "@/assets/hero-bride-portrait.jpg.asset.json";
 import heroOne from "@/assets/hero-1.jpg";
 import heroTwo from "@/assets/hero-2.jpg";
 import heroThree from "@/assets/hero-3.jpg";
