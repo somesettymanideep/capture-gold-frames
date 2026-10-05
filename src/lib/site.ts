@@ -103,6 +103,15 @@ export const heroSlides = [
     secondary: { label: "Book Now", to: "/contact" as const },
     alt: "Couple in white outfits smiling on a red bridge in front of a brick cottage",
   },
+  {
+    image: heroBridePortrait.url,
+    heading: "Tradition, Captured Beautifully.",
+    description:
+      "Classic portraits rich with colour, culture and jewellery — every ritual framed with elegance and grace.",
+    primary: { label: "View Portfolio", to: "/portfolio" as const },
+    secondary: { label: "Book a Consultation", to: "/contact" as const },
+    alt: "Bride in a purple silk saree with gold jewellery before a red and gold lotus floral backdrop",
+  },
 ];
 
 export type ServiceKey =
