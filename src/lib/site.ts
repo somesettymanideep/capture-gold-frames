@@ -3,6 +3,7 @@ import galBirthday from "@/assets/gal-birthday.jpg.asset.json";
 import heroWedding from "@/assets/hero-wedding.jpg.asset.json";
 import heroPalace from "@/assets/hero-palace.jpg.asset.json";
 import heroCouple from "@/assets/hero-couple.jpg.asset.json";
+import heroBridePortrait from "@/assets/hero-bride-portrait.jpg.asset.json";
 import heroOne from "@/assets/hero-1.jpg";
 import heroTwo from "@/assets/hero-2.jpg";
 import heroThree from "@/assets/hero-3.jpg";
@@ -101,6 +102,15 @@ export const heroSlides = [
     primary: { label: "Discover Our Services", to: "/services" as const },
     secondary: { label: "Book Now", to: "/contact" as const },
     alt: "Couple in white outfits smiling on a red bridge in front of a brick cottage",
+  },
+  {
+    image: heroBridePortrait.url,
+    heading: "Tradition, Captured Beautifully.",
+    description:
+      "Classic portraits rich with colour, culture and jewellery — every ritual framed with elegance and grace.",
+    primary: { label: "View Portfolio", to: "/portfolio" as const },
+    secondary: { label: "Book a Consultation", to: "/contact" as const },
+    alt: "Bride in a purple silk saree with gold jewellery before a red and gold lotus floral backdrop",
   },
 ];
 
