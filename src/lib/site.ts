@@ -1,3 +1,5 @@
+import galBaby from "@/assets/gal-baby.jpg.asset.json";
+import galBirthday from "@/assets/gal-birthday.jpg.asset.json";
 import heroOne from "@/assets/hero-1.jpg";
 import heroTwo from "@/assets/hero-2.jpg";
 import heroThree from "@/assets/hero-3.jpg";
@@ -200,6 +202,13 @@ export const gallery: GalleryItem[] = [
     category: "Weddings",
     wide: true,
   },
+  {
+    src: galBirthday.url,
+    alt: "Girl in a blue lehenga celebrating her birthday beside a glowing number seven",
+    category: "Events",
+    tall: true,
+  },
+  { src: galBaby.url, alt: "Little doctor playing in a toy hospital set", category: "Portraits" },
   { src: galOne, alt: "Bridal hands with jewellery and roses", category: "Weddings", tall: true },
   { src: svcWedding, alt: "Ring exchange in candlelight", category: "Weddings" },
   {
