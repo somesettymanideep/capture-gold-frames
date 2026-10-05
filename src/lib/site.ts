@@ -202,6 +202,13 @@ export const gallery: GalleryItem[] = [
     category: "Weddings",
     wide: true,
   },
+  {
+    src: galBirthday,
+    alt: "Girl in a blue lehenga celebrating her birthday beside a glowing number seven",
+    category: "Events",
+    tall: true,
+  },
+  { src: galBaby, alt: "Little doctor playing in a toy hospital set", category: "Portraits" },
   { src: galOne, alt: "Bridal hands with jewellery and roses", category: "Weddings", tall: true },
   { src: svcWedding, alt: "Ring exchange in candlelight", category: "Weddings" },
   {
