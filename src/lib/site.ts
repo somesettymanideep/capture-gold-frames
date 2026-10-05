@@ -75,6 +75,33 @@ export const heroSlides = [
     secondary: { label: "Book Now", to: "/contact" as const },
     alt: "Candid celebration photograph with dancing guests and golden bokeh lights",
   },
+  {
+    image: heroWedding.url,
+    heading: "Love, In Full Bloom.",
+    description:
+      "Joyful wedding celebrations filled with laughter, blessings, and colour — captured exactly as they happened.",
+    primary: { label: "View Portfolio", to: "/portfolio" as const },
+    secondary: { label: "Book a Consultation", to: "/contact" as const },
+    alt: "Bride and groom laughing as rose petals rain down during their wedding celebration",
+  },
+  {
+    image: heroPalace.url,
+    heading: "Timeless Stories, Beautifully Told.",
+    description:
+      "Romantic pre-wedding portraits set against glowing palaces and moonlit architecture.",
+    primary: { label: "Explore Our Work", to: "/portfolio" as const },
+    secondary: { label: "Get in Touch", to: "/contact" as const },
+    alt: "Couple in traditional attire gazing at each other before an illuminated palace at night",
+  },
+  {
+    image: heroCouple.url,
+    heading: "Your Story, Our Lens.",
+    description:
+      "Relaxed, candid couple sessions that let your personalities shine in every frame.",
+    primary: { label: "Discover Our Services", to: "/services" as const },
+    secondary: { label: "Book Now", to: "/contact" as const },
+    alt: "Couple in white outfits smiling on a red bridge in front of a brick cottage",
+  },
 ];
 
 export type ServiceKey =
