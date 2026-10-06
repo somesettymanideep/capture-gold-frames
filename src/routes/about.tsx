@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import aboutMain from "@/assets/about-main.jpg";
 import founder from "@/assets/founder.jpg";
-import heroOne from "@/assets/hero-1.jpg";
+import bannerPalace from "@/assets/banner-palace-couple.jpg.asset.json";
 import { BrandLink } from "@/components/BrandButton";
 import { CTASection } from "@/components/CTASection";
 import { PageHero } from "@/components/PageHero";
