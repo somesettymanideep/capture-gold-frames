@@ -1,0 +1,8 @@
+# Netlify-only deployment settings. Lovable hosting ignores this file.
+[build]
+  command = "bun run build"
+  publish = "dist"
+
+[build.environment]
+  NITRO_PRESET = "netlify"
+  NODE_VERSION = "22"
