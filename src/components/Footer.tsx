@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Instagram, Mail, MapPin, MessageCircle, Phone, Youtube } from "lucide-react";
+import { Facebook, Instagram, Mail, MapPin, Phone, Youtube } from "lucide-react";
 import logo from "@/assets/ub-capture-logo.png.asset.json";
 import { navLinks, services, site, whatsappLink } from "@/lib/site";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 export function Footer() {
   return (
@@ -72,7 +73,7 @@ export function Footer() {
                 rel="noreferrer"
                  className="flex gap-3 transition-colors hover:text-gold-contrast"
               >
-                 <MessageCircle className="mt-0.5 size-4 shrink-0 text-gold-contrast" />
+                 <WhatsAppIcon className="mt-0.5 size-4 shrink-0 text-[#25D366]" />
                 WhatsApp
               </a>
             </li>
@@ -93,15 +94,16 @@ export function Footer() {
 
           <div className="mt-7 flex gap-3">
             {[
-              { href: site.socials.instagram, Icon: Instagram, label: "Instagram" },
-              { href: site.socials.facebook, Icon: Facebook, label: "Facebook" },
-              { href: site.socials.youtube, Icon: Youtube, label: "YouTube" },
+              { href: site.socials.instagram, Icon: Instagram, label: "Instagram", iconClass: undefined },
+              { href: site.socials.facebook, Icon: Facebook, label: "Facebook", iconClass: undefined },
+              { href: site.socials.youtube, Icon: Youtube, label: "YouTube", iconClass: undefined },
               {
                 href: whatsappLink("Hello UB Capture Photography!"),
-                Icon: MessageCircle,
+                Icon: WhatsAppIcon,
+                iconClass: "text-[#25D366]",
                 label: "WhatsApp",
               },
-            ].map(({ href, Icon, label }) => (
+            ].map(({ href, Icon, label, iconClass }) => (
               <a
                 key={label}
                 href={href}
@@ -110,7 +112,7 @@ export function Footer() {
                 aria-label={label}
                  className="grid size-10 place-items-center rounded-[25px] border border-border text-foreground/70 transition-all duration-500 hover:border-gold hover:bg-accent hover:text-gold-contrast focus-visible:text-gold-contrast"
               >
-                <Icon className="size-4" />
+                <Icon className={`size-4 ${iconClass ?? ""}`} />
               </a>
             ))}
           </div>
