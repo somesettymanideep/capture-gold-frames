@@ -152,6 +152,7 @@ function RootComponent() {
         <Outlet />
       </main>
       <Footer />
+      <SocialRail />
       <FloatingWhatsApp />
       <ScrollToTop />
       <Toaster />
