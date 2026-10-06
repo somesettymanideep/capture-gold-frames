@@ -17,7 +17,6 @@ import svcPortrait from "@/assets/svc-portrait.jpg";
 import svcCandid from "@/assets/svc-candid.jpg";
 import svcCinematic from "@/assets/svc-cinematic.jpg";
 import galOne from "@/assets/gal-1.jpg";
-import galTwo from "@/assets/gal-2.jpg";
 import galThree from "@/assets/gal-3.jpg";
 import galFour from "@/assets/gal-4.jpg";
 import galFive from "@/assets/gal-5.jpg";
