@@ -6,3 +6,10 @@
 [build.environment]
   NITRO_PRESET = "netlify"
   NODE_VERSION = "22"
+
+# Uploaded photos are hosted by Lovable; proxy them so they load on Netlify.
+[[redirects]]
+  from = "/__l5e/*"
+  to = "https://capture-gold-frames.lovable.app/__l5e/:splat"
+  status = 200
+  force = true
