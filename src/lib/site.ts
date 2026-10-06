@@ -9,6 +9,7 @@ import heroPalace from "@/assets/hero-palace.jpg.asset.json";
 import heroCouple from "@/assets/hero-couple.jpg.asset.json";
 import heroBridePortrait from "@/assets/hero-bride-portrait.jpg.asset.json";
 import heroMuhuram from "@/assets/wedding-muhuram-couple.jpg.asset.json";
+import heroBabyBeach from "@/assets/hero-baby-beach.jpg.asset.json";
 import heroThree from "@/assets/hero-3.jpg";
 import svcWedding from "@/assets/svc-wedding.jpg";
 import svcPrewedding from "@/assets/svc-prewedding.jpg";
@@ -79,6 +80,15 @@ export const heroSlides = [
     primary: { label: "Explore Our Work", to: "/portfolio" as const },
     secondary: { label: "Get in Touch", to: "/contact" as const },
     alt: "Groom in a white turban and bride in a cream and pink silk saree seated together during a traditional wedding ritual",
+  },
+  {
+    image: heroBabyBeach.url,
+    heading: "Little Moments, Big Memories.",
+    description:
+      "Playful baby and kids sessions full of colour and joy — every tiny expression captured forever.",
+    primary: { label: "Explore Our Work", to: "/portfolio" as const },
+    secondary: { label: "Get in Touch", to: "/contact" as const },
+    alt: "Baby lying on a small white bed with a pink hat at a beach-themed photoshoot set",
   },
 ];
 
