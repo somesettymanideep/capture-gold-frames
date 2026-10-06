@@ -221,26 +221,12 @@ export const gallery: GalleryItem[] = [
     category: "Events",
   },
   {
-    src: heroOne,
-    alt: "Bride and groom silhouetted in golden light beneath an arch",
-    category: "Weddings",
-    wide: true,
-  },
-  {
     src: galBirthday.url,
     alt: "Girl in a blue lehenga celebrating her birthday beside a glowing number seven",
     category: "Events",
     tall: true,
   },
   { src: galBaby.url, alt: "Little doctor playing in a toy hospital set", category: "Portraits" },
-  { src: galOne, alt: "Bridal hands with jewellery and roses", category: "Weddings", tall: true },
-  { src: svcWedding, alt: "Ring exchange in candlelight", category: "Weddings" },
-  {
-    src: heroTwo,
-    alt: "Couple at dusk with a city skyline",
-    category: "Pre-Weddings",
-    wide: true,
-  },
   {
     src: heroWedding.url,
     alt: "Bride and groom laughing as rose petals rain down during their wedding celebration",
@@ -251,6 +237,20 @@ export const gallery: GalleryItem[] = [
     src: heroCouple.url,
     alt: "Couple in white outfits smiling on a red bridge in front of a brick cottage",
     category: "Pre-Weddings",
+  },
+  {
+    src: heroOne,
+    alt: "Bride and groom silhouetted in golden light beneath an arch",
+    category: "Weddings",
+    wide: true,
+  },
+  { src: galOne, alt: "Bridal hands with jewellery and roses", category: "Weddings", tall: true },
+  { src: svcWedding, alt: "Ring exchange in candlelight", category: "Weddings" },
+  {
+    src: heroTwo,
+    alt: "Couple at dusk with a city skyline",
+    category: "Pre-Weddings",
+    wide: true,
   },
   {
     src: svcPrewedding,
