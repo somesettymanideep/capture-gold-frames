@@ -78,10 +78,16 @@ export const heroSlides = [
 export type ServiceKey =
   | "wedding"
   | "pre-wedding"
-  | "event"
   | "portrait"
-  | "candid"
-  | "cinematic";
+  | "baby-kids"
+  | "maternity"
+  | "birthday"
+  | "event"
+  | "food"
+  | "corporate"
+  | "real-estate"
+  | "traditional"
+  | "drone";
 
 export const services: Array<{
   key: ServiceKey;
@@ -122,6 +128,62 @@ export const services: Array<{
     alt: "Couple embracing in a misty field at golden hour",
   },
   {
+    key: "portrait",
+    title: "Portrait Photography",
+    short: "Elegant individual, couple, family, and professional portraits.",
+    long: "Professional and artistic portraits designed around your personality. Studio or on location, we direct gently so the result still looks like you.",
+    features: [
+      "Studio & location options",
+      "Guided posing",
+      "Editorial retouching",
+      "Print-ready files",
+    ],
+    image: svcPortrait,
+    alt: "Editorial studio portrait of a woman in black with dramatic lighting",
+  },
+  {
+    key: "baby-kids",
+    title: "Baby & Kids Photography",
+    short: "Joyful little chapters, captured naturally and patiently.",
+    long: "Playful, patient sessions that capture your little ones exactly as they are. We let children be themselves and preserve the giggles, curiosity and tenderness of these fleeting years.",
+    features: [
+      "Child-led sessions",
+      "Prop & theme options",
+      "Patient, playful pacing",
+      "Keepsake prints & albums",
+    ],
+    image: galFour,
+    alt: "Child laughing joyfully at a celebration",
+  },
+  {
+    key: "maternity",
+    title: "Maternity Photography",
+    short: "Quiet, graceful portraits celebrating a new beginning.",
+    long: "Graceful, intimate maternity portraits that celebrate new life. Soft light, gentle direction and a calm pace designed entirely around your comfort.",
+    features: [
+      "Comfort-first styling",
+      "Partner & family poses",
+      "Studio or outdoor settings",
+      "Fine-art retouching",
+    ],
+    image: galOne,
+    alt: "Elegant hands adorned with jewellery and roses",
+  },
+  {
+    key: "birthday",
+    title: "Birthday Photography",
+    short: "Every cake, candle and burst of laughter, documented.",
+    long: "Every cake, candle and burst of laughter, documented. We cover birthday celebrations end to end so the whole family can simply enjoy the day.",
+    features: [
+      "Full event coverage",
+      "Cake & decor details",
+      "Group and family frames",
+      "Same-week previews",
+    ],
+    image: heroThree,
+    alt: "Guests dancing candidly at an evening celebration",
+  },
+  {
     key: "event",
     title: "Event Photography",
     short:
@@ -137,43 +199,71 @@ export const services: Array<{
     alt: "Evening event stage with dramatic lighting and an audience",
   },
   {
-    key: "portrait",
-    title: "Portrait Photography",
-    short: "Elegant individual, couple, family, and professional portraits.",
-    long: "Professional and artistic portraits designed around your personality. Studio or on location, we direct gently so the result still looks like you.",
+    key: "food",
+    title: "Food Photography",
+    short: "Rich, considered imagery that makes every dish inviting.",
+    long: "Mouth-watering imagery for restaurants, cafés and caterers. Thoughtful styling and lighting that make every dish look as good as it tastes.",
     features: [
-      "Studio & location options",
-      "Guided posing",
-      "Editorial retouching",
-      "Print-ready files",
+      "Menu & editorial shoots",
+      "On-location lighting",
+      "Styling direction",
+      "Web & print-ready files",
     ],
-    image: svcPortrait,
-    alt: "Editorial studio portrait of a woman in black with dramatic lighting",
+    image: galFive,
+    alt: "Warmly lit table setting with golden florals",
   },
   {
-    key: "candid",
-    title: "Candid Photography",
-    short: "Natural and authentic moments captured without forced poses.",
-    long: "Authentic moments captured naturally. No staging, no interruptions — just the real texture of the day, seen through a patient lens.",
+    key: "corporate",
+    title: "Corporate Photography",
+    short: "Professional stories with a human point of view.",
+    long: "Polished corporate photography — leadership portraits, team shoots and event coverage that present your brand with clarity and warmth.",
     features: [
-      "Documentary approach",
-      "Discreet coverage",
-      "Emotion-first selection",
-      "True-to-life colour",
+      "Executive headshots",
+      "Team & culture shoots",
+      "Conference coverage",
+      "Brand-consistent edits",
+    ],
+    image: galCorporateGroup.url,
+    alt: "Executives posing at a corporate press event with branded backdrop",
+  },
+  {
+    key: "real-estate",
+    title: "Real Estate Photography",
+    short: "Architecture presented with light and precision.",
+    long: "Interiors and exteriors captured with clean lines and honest light — photography that helps properties sell faster.",
+    features: [
+      "Wide-angle interiors",
+      "Twilight exteriors",
+      "Fast turnaround",
+      "Listing-ready exports",
+    ],
+    image: galThree,
+    alt: "Warmly lit pathway decorated with fairy lights",
+  },
+  {
+    key: "traditional",
+    title: "Traditional Photography",
+    short: "Classic coverage for every essential moment and ritual.",
+    long: "Full coverage of traditional ceremonies and rituals, photographed with respect for every custom and an eye for colour and detail.",
+    features: [
+      "Ritual-by-ritual coverage",
+      "Cultural detail focus",
+      "Traditional attire portraits",
+      "Multi-day options",
     ],
     image: svcCandid,
     alt: "Guests laughing together under warm string lights",
   },
   {
-    key: "cinematic",
-    title: "Cinematic Photography",
-    short: "Creative visual storytelling with a cinematic photography approach.",
-    long: "A creative approach combining composition, lighting, and storytelling. Frames built like film stills, with intent behind every shadow.",
+    key: "drone",
+    title: "Drone Photography",
+    short: "A cinematic perspective from above.",
+    long: "Licensed aerial photography that adds a breathtaking sense of scale — venues, estates and celebrations seen from a whole new angle.",
     features: [
-      "Cinematic lighting setups",
-      "Anamorphic-inspired framing",
-      "Film-grade colour science",
-      "Story-sequenced gallery",
+      "Licensed aerial pilots",
+      "4K aerial stills & video",
+      "Venue establishing shots",
+      "Weather-aware scheduling",
     ],
     image: svcCinematic,
     alt: "Bride in a flowing gown lit by a single beam of light in a dark hallway",
