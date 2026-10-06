@@ -94,9 +94,9 @@ export function Footer() {
 
           <div className="mt-7 flex gap-3">
             {[
-              { href: site.socials.instagram, Icon: Instagram, label: "Instagram" },
-              { href: site.socials.facebook, Icon: Facebook, label: "Facebook" },
-              { href: site.socials.youtube, Icon: Youtube, label: "YouTube" },
+              { href: site.socials.instagram, Icon: Instagram, label: "Instagram", iconClass: undefined },
+              { href: site.socials.facebook, Icon: Facebook, label: "Facebook", iconClass: undefined },
+              { href: site.socials.youtube, Icon: Youtube, label: "YouTube", iconClass: undefined },
               {
                 href: whatsappLink("Hello UB Capture Photography!"),
                 Icon: WhatsAppIcon,

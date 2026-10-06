@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Clock3, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, Clock3, Mail, MapPin, Phone } from "lucide-react";
 import formBg from "@/assets/form-bg.png.asset.json";
 import galTwo from "@/assets/gal-2.jpg";
 import bannerWeddingRitual from "@/assets/banner-wedding-ritual.jpg.asset.json";
@@ -7,6 +7,7 @@ import logo from "@/assets/ub-capture-logo.png.asset.json";
 import { BrandAnchor } from "@/components/BrandButton";
 import { ConsultationForm } from "@/components/ConsultationForm";
 import { Reveal } from "@/components/Reveal";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { site, whatsappLink } from "@/lib/site";
 
 const TITLE = "Contact UB Capture Photography | Book a Consultation";
@@ -37,6 +38,7 @@ const cards: Array<{
   value: string;
   href?: string;
   note: string;
+  iconClass?: string;
   wide?: boolean;
   watermark?: boolean;
   medallion?: boolean;
@@ -50,7 +52,8 @@ const cards: Array<{
     watermark: true,
   },
   {
-    Icon: MessageCircle,
+    Icon: WhatsAppIcon,
+    iconClass: "text-[#25D366]",
     label: "WhatsApp",
     value: site.phone,
     href: whatsappLink("Hello UB Capture Photography, I would like to enquire about a shoot."),
@@ -108,14 +111,14 @@ function ContactPage() {
       <section className="dark-surface border-y border-gold/20 bg-ink">
         <div className="mx-auto max-w-7xl px-5 py-14 lg:px-8 lg:py-16">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {cards.map(({ Icon, label, value, href, note, wide, watermark, medallion }, i) => {
+            {cards.map(({ Icon, label, value, href, note, iconClass, wide, watermark, medallion }, i) => {
               const cardClass =
                 "group relative h-full overflow-hidden rounded-[25px] border border-gold/20 bg-card-ink shadow-2xl transition-all duration-500 hover:border-gold/50 hover:shadow-gold/20";
               const content = (
                 <>
                   {watermark && (
                     <Icon
-                      className="absolute right-2 top-2 size-14 text-gold opacity-10"
+                      className={`absolute right-2 top-2 size-14 ${iconClass ?? "text-gold"} opacity-10`}
                       strokeWidth={1}
                       aria-hidden
                     />
@@ -123,7 +126,7 @@ function ContactPage() {
                   {wide && !medallion ? (
                     <div className="flex items-start gap-5 p-6 sm:p-7">
                       <span className="mt-1 grid size-11 shrink-0 place-items-center rounded-full border border-gold/30 bg-gold/5">
-                        <Icon className="size-5 text-gold-contrast" strokeWidth={1.5} />
+                        <Icon className={`size-5 text-gold-contrast ${iconClass ?? ""}`} strokeWidth={1.5} />
                       </span>
                       <span className="min-w-0">
                         <span className="block text-[0.6rem] font-medium uppercase tracking-[0.2em] text-gold-contrast">
@@ -147,7 +150,7 @@ function ContactPage() {
                         <span className="mt-1.5 block text-xs text-muted-foreground">{note}</span>
                       </span>
                       <span className="grid size-12 shrink-0 place-items-center rounded-full bg-gold/10">
-                        <Icon className="size-5 text-gold-contrast" strokeWidth={1.5} />
+                        <Icon className={`size-5 text-gold-contrast ${iconClass ?? ""}`} strokeWidth={1.5} />
                       </span>
                     </div>
                   ) : (
