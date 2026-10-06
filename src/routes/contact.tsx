@@ -31,13 +31,23 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
 });
 
-const cards = [
+const cards: Array<{
+  Icon: typeof Phone;
+  label: string;
+  value: string;
+  href?: string;
+  note: string;
+  wide?: boolean;
+  watermark?: boolean;
+  medallion?: boolean;
+}> = [
   {
     Icon: Phone,
     label: "Call Us",
     value: site.phone,
     href: site.phoneHref,
     note: "Mon – Sat, 9:00 AM – 7:00 PM",
+    watermark: true,
   },
   {
     Icon: MessageCircle,
@@ -45,6 +55,7 @@ const cards = [
     value: site.phone,
     href: whatsappLink("Hello UB Capture Photography, I would like to enquire about a shoot."),
     note: "Quick replies, faster coordination",
+    watermark: true,
   },
   {
     Icon: Mail,
@@ -52,12 +63,15 @@ const cards = [
     value: site.email,
     href: `mailto:${site.email}`,
     note: "We'll get back to you soon",
+    wide: true,
+    medallion: true,
   },
   {
     Icon: MapPin,
-    label: "Location",
+    label: "Studio Location",
     value: site.location,
     note: "Visit us for a quick meet",
+    wide: true,
   },
 ];
 
@@ -91,40 +105,89 @@ function ContactPage() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-card">
-        <div className="mx-auto grid max-w-7xl sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
-          {cards.map(({ Icon, label, value, href, note }, i) => {
-            const body = (
-              <div className="flex h-full gap-4 p-6 lg:px-7 lg:py-9">
-                <span className="grid size-10 shrink-0 place-items-center rounded-[25px] bg-gold/12 text-gold-contrast">
-                  <Icon className="size-4" strokeWidth={1.5} />
-                 </span>
-                <span className="min-w-0">
-                  <span className="block text-[0.58rem] tracking-[0.24em] text-muted-foreground uppercase">
-                    {label}
-                  </span>
-                  <span className="mt-2 block text-sm leading-relaxed text-foreground/90">{value}</span>
-                  <span className="mt-1.5 block text-[0.65rem] leading-relaxed text-muted-foreground">{note}</span>
-                </span>
-              </div>
-            );
-            return (
-              <Reveal key={label} kind="up" delay={i * 80}>
-                {href ? (
-                  <a
-                    href={href}
-                    target={href.startsWith("http") ? "_blank" : undefined}
-                    rel={href.startsWith("http") ? "noreferrer" : undefined}
-                    className="block h-full border-b border-border transition-colors hover:bg-accent/45 sm:border-r lg:border-b-0"
-                  >
-                    {body}
-                  </a>
-                ) : (
-                  <div className="h-full border-b border-border sm:border-r lg:border-b-0">{body}</div>
-                )}
-              </Reveal>
-            );
-          })}
+      <section className="dark-surface border-y border-gold/20 bg-ink">
+        <div className="mx-auto max-w-7xl px-5 py-14 lg:px-8 lg:py-16">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {cards.map(({ Icon, label, value, href, note, wide, watermark, medallion }, i) => {
+              const cardClass =
+                "group relative h-full overflow-hidden rounded-[25px] border border-gold/20 bg-card-ink shadow-2xl transition-all duration-500 hover:border-gold/50 hover:shadow-gold/20";
+              const content = (
+                <>
+                  {watermark && (
+                    <Icon
+                      className="absolute right-2 top-2 size-14 text-gold opacity-10"
+                      strokeWidth={1}
+                      aria-hidden
+                    />
+                  )}
+                  {wide && !medallion ? (
+                    <div className="flex items-start gap-5 p-6 sm:p-7">
+                      <span className="mt-1 grid size-11 shrink-0 place-items-center rounded-full border border-gold/30 bg-gold/5">
+                        <Icon className="size-5 text-gold-contrast" strokeWidth={1.5} />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-[0.6rem] font-medium uppercase tracking-[0.2em] text-gold-contrast">
+                          {label}
+                        </span>
+                        <span className="mt-2 block font-[family-name:var(--font-display)] text-lg leading-snug text-foreground">
+                          {value}
+                        </span>
+                        <span className="mt-1.5 block text-xs text-muted-foreground">{note}</span>
+                      </span>
+                    </div>
+                  ) : wide && medallion ? (
+                    <div className="flex items-start justify-between gap-6 p-6 sm:p-7">
+                      <span className="min-w-0">
+                        <span className="block text-[0.6rem] font-medium uppercase tracking-[0.2em] text-gold-contrast">
+                          {label}
+                        </span>
+                        <span className="mt-2 block font-[family-name:var(--font-display)] text-lg leading-tight text-foreground">
+                          {value}
+                        </span>
+                        <span className="mt-1.5 block text-xs text-muted-foreground">{note}</span>
+                      </span>
+                      <span className="grid size-12 shrink-0 place-items-center rounded-full bg-gold/10">
+                        <Icon className="size-5 text-gold-contrast" strokeWidth={1.5} />
+                      </span>
+                    </div>
+                  ) : (
+                    <div className="relative p-6">
+                      <span className="block text-[0.6rem] font-medium uppercase tracking-[0.2em] text-gold-contrast">
+                        {label}
+                      </span>
+                      <span className="mt-2 block font-[family-name:var(--font-display)] text-lg leading-tight text-foreground">
+                        {value}
+                      </span>
+                      <span className="mt-1.5 block text-xs text-muted-foreground">{note}</span>
+                    </div>
+                  )}
+                </>
+              );
+              return (
+                <Reveal
+                  key={label}
+                  kind="up"
+                  delay={i * 80}
+                  {...(wide
+                    ? { className: "sm:col-span-2 lg:col-span-4" }
+                    : { className: "lg:col-span-2" })}
+                >
+                  {href ? (
+                    <a
+                      href={href}
+                      target={href.startsWith("http") ? "_blank" : undefined}
+                      rel={href.startsWith("http") ? "noreferrer" : undefined}
+                      className={`block h-full ${cardClass}`}
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <div className={`h-full ${cardClass}`}>{content}</div>
+                  )}
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
       </section>
 
