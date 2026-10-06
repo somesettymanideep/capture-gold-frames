@@ -214,7 +214,7 @@ function ContactPage() {
             src={`https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            className="h-full min-h-[430px] w-full grayscale invert-[0.88] contrast-[0.85]"
+            className="h-full min-h-[430px] w-full"
           />
         </div>
       </section>
