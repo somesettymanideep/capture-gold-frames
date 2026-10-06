@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight, MessageCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import heroOne from "@/assets/hero-1.jpg";
 import heroTwo from "@/assets/hero-2.jpg";
@@ -19,6 +19,7 @@ import logo from "@/assets/ub-capture-logo.png.asset.json";
 import { BrandAnchor, BrandLink } from "@/components/BrandButton";
 import { Reveal } from "@/components/Reveal";
 import { whatsappLink } from "@/lib/site";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { cn } from "@/lib/utils";
 
 const slideAlts = [
@@ -76,7 +77,7 @@ function ConsultationActions({ compact = false }: { compact?: boolean }) {
     <div className={cn("flex gap-2", compact ? "flex-col" : "flex-col sm:flex-row")}> 
       <BrandLink to="/contact" size="sm" className="w-full whitespace-nowrap">Book a Consultation <ArrowRight className="size-3" /></BrandLink>
       <BrandAnchor href={whatsappLink(consultationMessage)} target="_blank" rel="noreferrer" variant="outline" size="sm" className="w-full whitespace-nowrap">
-        <MessageCircle className="size-3.5" /> WhatsApp Us
+        <WhatsAppIcon className="size-3.5 text-[#25D366]" /> WhatsApp Us
       </BrandAnchor>
     </div>
   );
