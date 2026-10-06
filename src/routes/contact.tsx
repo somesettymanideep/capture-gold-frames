@@ -1,4 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
+import type { ComponentType } from "react";
 import { ArrowRight, Clock3, Mail, MapPin, Phone } from "lucide-react";
 import formBg from "@/assets/form-bg.png.asset.json";
 import galTwo from "@/assets/gal-2.jpg";
@@ -33,7 +34,7 @@ export const Route = createFileRoute("/contact")({
 });
 
 const cards: Array<{
-  Icon: typeof Phone;
+  Icon: ComponentType<{ className?: string; strokeWidth?: number | string }>;
   label: string;
   value: string;
   href?: string;
