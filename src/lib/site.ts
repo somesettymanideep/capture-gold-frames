@@ -65,15 +65,6 @@ export const heroSlides = [
     alt: "Couple in traditional attire gazing at each other before an illuminated palace at night",
   },
   {
-    image: heroCouple.url,
-    heading: "Your Story, Our Lens.",
-    description:
-      "Relaxed, candid couple sessions that let your personalities shine in every frame.",
-    primary: { label: "Discover Our Services", to: "/services" as const },
-    secondary: { label: "Book Now", to: "/contact" as const },
-    alt: "Couple in white outfits smiling on a red bridge in front of a brick cottage",
-  },
-  {
     image: heroBridePortrait.url,
     heading: "Tradition, Captured Beautifully.",
     description:
@@ -244,6 +235,17 @@ export const gallery: GalleryItem[] = [
   { src: galBaby.url, alt: "Little doctor playing in a toy hospital set", category: "Portraits" },
   { src: galOne, alt: "Bridal hands with jewellery and roses", category: "Weddings", tall: true },
   { src: svcWedding, alt: "Ring exchange in candlelight", category: "Weddings" },
+  {
+    src: heroWedding.url,
+    alt: "Bride and groom laughing as rose petals rain down during their wedding celebration",
+    category: "Weddings",
+    wide: true,
+  },
+  {
+    src: heroCouple.url,
+    alt: "Couple in white outfits smiling on a red bridge in front of a brick cottage",
+    category: "Pre-Weddings",
+  },
   {
     src: heroTwo,
     alt: "Couple at dusk with a city skyline",
