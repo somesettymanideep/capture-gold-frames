@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import heroThree from "@/assets/hero-3.jpg";
+import bannerPalace from "@/assets/banner-palace-couple.jpg.asset.json";
 import { CTASection } from "@/components/CTASection";
 import { PageHero } from "@/components/PageHero";
 import { PortfolioGallery } from "@/components/PortfolioGallery";
@@ -33,8 +33,8 @@ function PortfolioPage() {
         title="Our Portfolio"
         crumb="Portfolio"
         subtitle="A collection of stories, emotions, and unforgettable moments."
-        image={heroThree}
-        imageAlt="Candid dancing at an evening celebration with golden lights"
+        image={bannerPalace.url}
+        imageAlt="Couple in wedding finery before an illuminated palace at night"
       />
 
       <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
