@@ -23,13 +23,15 @@ import galFive from "@/assets/gal-5.jpg";
 export const site = {
   name: "UB Capture Photography",
   tagline: "Frames That Speak",
-  phone: "+91 98765 43210",
-  phoneHref: "tel:+919876543210",
+  phone: "+91 97048 76060",
+  phoneHref: "tel:+919704876060",
   /** Digits only, international format, no + or spaces. */
-  whatsappNumber: "919876543210",
-  email: "hello@ubcapture.com",
-  location: "Studio 12, Park Street, Kolkata, West Bengal, India",
-  mapQuery: "Park Street, Kolkata, West Bengal, India",
+  whatsappNumber: "919704876060",
+  email: "ubcapture2009@gmail.com",
+  location:
+    "8-3-678/A/1/1/398, Srinagar Colony Main Road, Pragathi Nagar, Yousufguda, Hyderabad, Telangana 500045",
+  mapQuery:
+    "8-3-678/A/1/1/398, Srinagar Colony Main Road, Pragathi Nagar, Yousufguda, Hyderabad, Telangana 500045",
   socials: {
     instagram: "https://instagram.com",
     facebook: "https://facebook.com",
