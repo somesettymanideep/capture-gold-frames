@@ -2,7 +2,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Clock3, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import formBg from "@/assets/form-bg.png.asset.json";
 import galTwo from "@/assets/gal-2.jpg";
-import heroTwo from "@/assets/hero-2.jpg";
+import bannerWeddingRitual from "@/assets/banner-wedding-ritual.jpg.asset.json";
 import logo from "@/assets/ub-capture-logo.png.asset.json";
 import { BrandAnchor } from "@/components/BrandButton";
 import { ConsultationForm } from "@/components/ConsultationForm";
@@ -66,8 +66,8 @@ function ContactPage() {
     <div className="overflow-x-clip">
       <section className="cinematic-theme relative min-h-[350px] overflow-hidden pt-24">
         <img
-          src={heroTwo}
-          alt="Elegant couple photographed at dusk with a city skyline"
+          src={bannerWeddingRitual.url}
+          alt="Groom applying sindoor to the bride during a traditional wedding ceremony"
           width={1920}
           height={1088}
           fetchPriority="high"
