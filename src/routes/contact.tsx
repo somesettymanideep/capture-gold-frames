@@ -2,7 +2,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Clock3, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import formBg from "@/assets/form-bg.png.asset.json";
 import galTwo from "@/assets/gal-2.jpg";
-import heroTwo from "@/assets/hero-2.jpg";
+import bannerWeddingRitual from "@/assets/banner-wedding-ritual.jpg.asset.json";
 import logo from "@/assets/ub-capture-logo.png.asset.json";
 import { BrandAnchor } from "@/components/BrandButton";
 import { ConsultationForm } from "@/components/ConsultationForm";
