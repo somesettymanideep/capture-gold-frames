@@ -74,6 +74,15 @@ export const heroSlides = [
     secondary: { label: "Book a Consultation", to: "/contact" as const },
     alt: "Bride in a purple silk saree with gold jewellery before a red and gold lotus floral backdrop",
   },
+  {
+    image: heroMuhuram.url,
+    heading: "Every Ritual, Timelessly Yours.",
+    description:
+      "Sacred wedding moments captured with warmth and artistry — the smiles, the traditions, the emotions in between.",
+    primary: { label: "Explore Our Work", to: "/portfolio" as const },
+    secondary: { label: "Get in Touch", to: "/contact" as const },
+    alt: "Groom in a white turban and bride in a cream and pink silk saree seated together during a traditional wedding ritual",
+  },
 ];
 
 export type ServiceKey =
