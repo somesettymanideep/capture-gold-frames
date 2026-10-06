@@ -48,7 +48,7 @@ function Index() {
           subtitle="A selection of recent weddings, celebrations and portraits from the studio archive."
         />
         <div className="mt-14">
-          <PortfolioGallery items={gallery.slice(0, 10)} />
+          <PortfolioGallery items={gallery.slice(0, 8)} />
         </div>
         <div className="mt-14 text-center">
           <Link
