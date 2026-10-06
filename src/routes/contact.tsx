@@ -67,15 +67,14 @@ const cards: Array<{
     value: site.email,
     href: `mailto:${site.email}`,
     note: "We'll get back to you soon",
-    wide: true,
-    medallion: true,
+    watermark: true,
   },
   {
     Icon: MapPin,
     label: "Studio Location",
     value: site.location,
     note: "Visit us for a quick meet",
-    wide: true,
+    watermark: true,
   },
 ];
 
@@ -172,9 +171,7 @@ function ContactPage() {
                   key={label}
                   kind="up"
                   delay={i * 80}
-                  {...(wide
-                    ? { className: "sm:col-span-2 lg:col-span-4" }
-                    : { className: "lg:col-span-2" })}
+                  {...(wide ? { className: "" } : { className: "" })}
                 >
                   {href ? (
                     <a
