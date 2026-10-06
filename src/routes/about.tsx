@@ -39,8 +39,8 @@ function AboutPage() {
         title="Our Story"
         crumb="About"
         subtitle="Photography built on emotion, patience and a deep respect for the moment."
-        image={heroOne}
-        imageAlt="Bride and groom silhouetted in golden light beneath an ornate arch"
+        image={bannerPalace.url}
+        imageAlt="Couple in wedding finery before an illuminated palace at night"
       />
 
       <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
