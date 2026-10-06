@@ -31,13 +31,23 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
 });
 
-const cards = [
+const cards: Array<{
+  Icon: typeof Phone;
+  label: string;
+  value: string;
+  href?: string;
+  note: string;
+  wide?: boolean;
+  watermark?: boolean;
+  medallion?: boolean;
+}> = [
   {
     Icon: Phone,
     label: "Call Us",
     value: site.phone,
     href: site.phoneHref,
     note: "Mon – Sat, 9:00 AM – 7:00 PM",
+    watermark: true,
   },
   {
     Icon: MessageCircle,
@@ -45,6 +55,7 @@ const cards = [
     value: site.phone,
     href: whatsappLink("Hello UB Capture Photography, I would like to enquire about a shoot."),
     note: "Quick replies, faster coordination",
+    watermark: true,
   },
   {
     Icon: Mail,
@@ -52,12 +63,15 @@ const cards = [
     value: site.email,
     href: `mailto:${site.email}`,
     note: "We'll get back to you soon",
+    wide: true,
+    medallion: true,
   },
   {
     Icon: MapPin,
-    label: "Location",
+    label: "Studio Location",
     value: site.location,
     note: "Visit us for a quick meet",
+    wide: true,
   },
 ];
 
