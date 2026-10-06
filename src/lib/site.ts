@@ -56,15 +56,6 @@ export const navLinks = [
 
 export const heroSlides = [
   {
-    image: heroWedding.url,
-    heading: "Love, In Full Bloom.",
-    description:
-      "Joyful wedding celebrations filled with laughter, blessings, and colour — captured exactly as they happened.",
-    primary: { label: "View Portfolio", to: "/portfolio" as const },
-    secondary: { label: "Book a Consultation", to: "/contact" as const },
-    alt: "Bride and groom laughing as rose petals rain down during their wedding celebration",
-  },
-  {
     image: heroPalace.url,
     heading: "Timeless Stories, Beautifully Told.",
     description:
