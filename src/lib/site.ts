@@ -236,6 +236,12 @@ export const gallery: GalleryItem[] = [
   { src: galOne, alt: "Bridal hands with jewellery and roses", category: "Weddings", tall: true },
   { src: svcWedding, alt: "Ring exchange in candlelight", category: "Weddings" },
   {
+    src: heroTwo,
+    alt: "Couple at dusk with a city skyline",
+    category: "Pre-Weddings",
+    wide: true,
+  },
+  {
     src: heroWedding.url,
     alt: "Bride and groom laughing as rose petals rain down during their wedding celebration",
     category: "Weddings",
@@ -245,12 +251,6 @@ export const gallery: GalleryItem[] = [
     src: heroCouple.url,
     alt: "Couple in white outfits smiling on a red bridge in front of a brick cottage",
     category: "Pre-Weddings",
-  },
-  {
-    src: heroTwo,
-    alt: "Couple at dusk with a city skyline",
-    category: "Pre-Weddings",
-    wide: true,
   },
   {
     src: svcPrewedding,
