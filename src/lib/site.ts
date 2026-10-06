@@ -8,6 +8,7 @@ import heroWedding from "@/assets/hero-wedding.jpg.asset.json";
 import heroPalace from "@/assets/hero-palace.jpg.asset.json";
 import heroCouple from "@/assets/hero-couple.jpg.asset.json";
 import heroBridePortrait from "@/assets/hero-bride-portrait.jpg.asset.json";
+import heroMuhuram from "@/assets/wedding-muhuram-couple.jpg.asset.json";
 import heroOne from "@/assets/hero-1.jpg";
 import heroTwo from "@/assets/hero-2.jpg";
 import heroThree from "@/assets/hero-3.jpg";
@@ -72,6 +73,15 @@ export const heroSlides = [
     primary: { label: "View Portfolio", to: "/portfolio" as const },
     secondary: { label: "Book a Consultation", to: "/contact" as const },
     alt: "Bride in a purple silk saree with gold jewellery before a red and gold lotus floral backdrop",
+  },
+  {
+    image: heroMuhuram.url,
+    heading: "Every Ritual, Timelessly Yours.",
+    description:
+      "Sacred wedding moments captured with warmth and artistry — the smiles, the traditions, the emotions in between.",
+    primary: { label: "Explore Our Work", to: "/portfolio" as const },
+    secondary: { label: "Get in Touch", to: "/contact" as const },
+    alt: "Groom in a white turban and bride in a cream and pink silk saree seated together during a traditional wedding ritual",
   },
 ];
 
