@@ -338,44 +338,6 @@ export const gallery: GalleryItem[] = [
     alt: "Couple in white outfits smiling on a red bridge in front of a brick cottage",
     category: "Pre-Weddings",
   },
-  {
-    src: heroOne,
-    alt: "Bride and groom silhouetted in golden light beneath an arch",
-    category: "Weddings",
-    wide: true,
-  },
-  { src: galOne, alt: "Bridal hands with jewellery and roses", category: "Weddings", tall: true },
-  { src: svcWedding, alt: "Ring exchange in candlelight", category: "Weddings" },
-  {
-    src: heroTwo,
-    alt: "Couple at dusk with a city skyline",
-    category: "Pre-Weddings",
-    wide: true,
-  },
-  {
-    src: svcPrewedding,
-    alt: "Couple in a misty field at golden hour",
-    category: "Pre-Weddings",
-  },
-  { src: galThree, alt: "Couple walking under fairy lights", category: "Pre-Weddings", wide: true },
-  { src: svcEvent, alt: "Event stage with dramatic lighting", category: "Events" },
-  { src: galFive, alt: "Decorated stage with golden florals", category: "Events", wide: true },
-  { src: svcPortrait, alt: "Editorial studio portrait", category: "Portraits" },
-  { src: galTwo, alt: "Groom adjusting his cufflinks in low light", category: "Portraits", tall: true },
-  { src: svcCandid, alt: "Guests laughing under string lights", category: "Candid" },
-  { src: galFour, alt: "Child laughing at a celebration", category: "Candid", tall: true },
-  {
-    src: heroThree,
-    alt: "Candid dancing at an evening celebration",
-    category: "Candid",
-    wide: true,
-  },
-  {
-    src: svcCinematic,
-    alt: "Bride lit by a single beam of light in a dark hallway",
-    category: "Cinematic",
-    tall: true,
-  },
 ];
 
 export const stats = [

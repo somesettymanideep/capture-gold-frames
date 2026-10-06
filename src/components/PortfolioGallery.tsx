@@ -11,8 +11,6 @@ const filters: Array<GalleryCategory | "All"> = [
   "Pre-Weddings",
   "Events",
   "Portraits",
-  "Candid",
-  "Cinematic",
 ];
 
 export function PortfolioGallery({
