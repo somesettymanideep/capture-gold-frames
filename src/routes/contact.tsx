@@ -85,10 +85,7 @@ function ContactPage() {
                 <span className="h-px w-7 bg-gold" />
                 <span className="text-gold-contrast">Contact Us</span>
               </nav>
-              <p className="label-eyebrow mb-2">Contact Us</p>
-              <h1 className="max-w-2xl text-4xl leading-[0.98] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-                Let's Create <span className="text-gold-gradient italic">Something Beautiful</span>
-              </h1>
+              <h1 className="label-eyebrow mb-2">Contact Us</h1>
             </div>
           </Reveal>
         </div>
