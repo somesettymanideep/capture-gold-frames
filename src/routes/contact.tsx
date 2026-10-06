@@ -171,7 +171,6 @@ function ContactPage() {
                   key={label}
                   kind="up"
                   delay={i * 80}
-                  {...(wide ? { className: "" } : { className: "" })}
                 >
                   {href ? (
                     <a
