@@ -50,33 +50,6 @@ export const navLinks = [
 
 export const heroSlides = [
   {
-    image: heroOne,
-    heading: "Every Moment Deserves to Be Remembered.",
-    description:
-      "We capture authentic emotions, timeless moments, and unforgettable stories through the art of photography.",
-    primary: { label: "View Portfolio", to: "/portfolio" as const },
-    secondary: { label: "Book a Consultation", to: "/contact" as const },
-    alt: "Bride and groom silhouetted in warm golden light beneath an ornate arch",
-  },
-  {
-    image: heroTwo,
-    heading: "Turning Moments Into Memories.",
-    description:
-      "From intimate celebrations to grand occasions, we create photographs that tell your story beautifully.",
-    primary: { label: "Explore Our Work", to: "/portfolio" as const },
-    secondary: { label: "Get in Touch", to: "/contact" as const },
-    alt: "Elegant couple embracing at dusk with a city skyline behind them",
-  },
-  {
-    image: heroThree,
-    heading: "Frames That Speak.",
-    description:
-      "Artistic photography crafted with emotion, creativity, and attention to every detail.",
-    primary: { label: "Discover Our Services", to: "/services" as const },
-    secondary: { label: "Book Now", to: "/contact" as const },
-    alt: "Candid celebration photograph with dancing guests and golden bokeh lights",
-  },
-  {
     image: heroWedding.url,
     heading: "Love, In Full Bloom.",
     description:
