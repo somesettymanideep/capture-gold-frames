@@ -244,6 +244,10 @@
   border: 1px solid oklch(1 0 0 / 10%);
 }
 
+@utility bg-card-ink {
+  background: oklch(0.035 0 0);
+}
+
 @utility hover-lift {
   transition:
     transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
