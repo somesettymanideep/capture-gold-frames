@@ -216,6 +216,29 @@ export type GalleryItem = {
 
 export const gallery: GalleryItem[] = [
   {
+    src: galPalaceNight.url,
+    alt: "Couple in wedding finery before an illuminated palace at night",
+    category: "Pre-Weddings",
+    wide: true,
+  },
+  {
+    src: galArchCouple.url,
+    alt: "Couple posing on a carved sandstone balcony beneath a grand arch",
+    category: "Pre-Weddings",
+    tall: true,
+  },
+  {
+    src: galCorporateGroup.url,
+    alt: "Executives posing at a corporate press event with branded backdrop",
+    category: "Events",
+    wide: true,
+  },
+  {
+    src: galCorporateTeam.url,
+    alt: "Team members smiling together at a corporate conference",
+    category: "Events",
+  },
+  {
     src: heroOne,
     alt: "Bride and groom silhouetted in golden light beneath an arch",
     category: "Weddings",
