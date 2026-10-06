@@ -56,15 +56,6 @@ export const navLinks = [
 
 export const heroSlides = [
   {
-    image: heroWedding.url,
-    heading: "Love, In Full Bloom.",
-    description:
-      "Joyful wedding celebrations filled with laughter, blessings, and colour — captured exactly as they happened.",
-    primary: { label: "View Portfolio", to: "/portfolio" as const },
-    secondary: { label: "Book a Consultation", to: "/contact" as const },
-    alt: "Bride and groom laughing as rose petals rain down during their wedding celebration",
-  },
-  {
     image: heroPalace.url,
     heading: "Timeless Stories, Beautifully Told.",
     description:
@@ -72,15 +63,6 @@ export const heroSlides = [
     primary: { label: "Explore Our Work", to: "/portfolio" as const },
     secondary: { label: "Get in Touch", to: "/contact" as const },
     alt: "Couple in traditional attire gazing at each other before an illuminated palace at night",
-  },
-  {
-    image: heroCouple.url,
-    heading: "Your Story, Our Lens.",
-    description:
-      "Relaxed, candid couple sessions that let your personalities shine in every frame.",
-    primary: { label: "Discover Our Services", to: "/services" as const },
-    secondary: { label: "Book Now", to: "/contact" as const },
-    alt: "Couple in white outfits smiling on a red bridge in front of a brick cottage",
   },
   {
     image: heroBridePortrait.url,
@@ -258,6 +240,17 @@ export const gallery: GalleryItem[] = [
     alt: "Couple at dusk with a city skyline",
     category: "Pre-Weddings",
     wide: true,
+  },
+  {
+    src: heroWedding.url,
+    alt: "Bride and groom laughing as rose petals rain down during their wedding celebration",
+    category: "Weddings",
+    wide: true,
+  },
+  {
+    src: heroCouple.url,
+    alt: "Couple in white outfits smiling on a red bridge in front of a brick cottage",
+    category: "Pre-Weddings",
   },
   {
     src: svcPrewedding,
