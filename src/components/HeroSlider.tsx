@@ -58,8 +58,6 @@ export function HeroSlider() {
               i === index && "animate-ken-burns",
             )}
           />
-          <div className="cinematic-overlay absolute inset-0" />
-          <div className="image-overlay-gradient absolute inset-0 opacity-55" />
         </div>
       ))}
 
