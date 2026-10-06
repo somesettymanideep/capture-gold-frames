@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
-import svcCinematic from "@/assets/svc-cinematic.jpg";
+import bannerPalace from "@/assets/banner-palace-couple.jpg.asset.json";
 import { brandButton } from "@/components/BrandButton";
 import { CTASection } from "@/components/CTASection";
 import { PageHero } from "@/components/PageHero";
@@ -37,8 +37,8 @@ function ServicesPage() {
         title="Our Services"
         crumb="Services"
         subtitle="Photography crafted around your story."
-        image={svcCinematic}
-        imageAlt="Bride lit by a single beam of light in a dark hallway"
+        image={bannerPalace.url}
+        imageAlt="Couple in wedding finery before an illuminated palace at night"
       />
 
       <div className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
