@@ -66,8 +66,8 @@ function ContactPage() {
     <div className="overflow-x-clip">
       <section className="cinematic-theme relative min-h-[350px] overflow-hidden pt-24">
         <img
-          src={heroTwo}
-          alt="Elegant couple photographed at dusk with a city skyline"
+          src={bannerWeddingRitual.url}
+          alt="Groom applying sindoor to the bride during a traditional wedding ceremony"
           width={1920}
           height={1088}
           fetchPriority="high"
