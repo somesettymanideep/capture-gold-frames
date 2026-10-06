@@ -1,5 +1,9 @@
+import galArchCouple from "@/assets/gal-arch-couple.jpg.asset.json";
 import galBaby from "@/assets/gal-baby.jpg.asset.json";
 import galBirthday from "@/assets/gal-birthday.jpg.asset.json";
+import galCorporateGroup from "@/assets/gal-corporate-group.jpg.asset.json";
+import galCorporateTeam from "@/assets/gal-corporate-team.jpg.asset.json";
+import galPalaceNight from "@/assets/gal-palace-night.jpg.asset.json";
 import heroWedding from "@/assets/hero-wedding.jpg.asset.json";
 import heroPalace from "@/assets/hero-palace.jpg.asset.json";
 import heroCouple from "@/assets/hero-couple.jpg.asset.json";
@@ -211,6 +215,29 @@ export type GalleryItem = {
 };
 
 export const gallery: GalleryItem[] = [
+  {
+    src: galPalaceNight.url,
+    alt: "Couple in wedding finery before an illuminated palace at night",
+    category: "Pre-Weddings",
+    wide: true,
+  },
+  {
+    src: galArchCouple.url,
+    alt: "Couple posing on a carved sandstone balcony beneath a grand arch",
+    category: "Pre-Weddings",
+    tall: true,
+  },
+  {
+    src: galCorporateGroup.url,
+    alt: "Executives posing at a corporate press event with branded backdrop",
+    category: "Events",
+    wide: true,
+  },
+  {
+    src: galCorporateTeam.url,
+    alt: "Team members smiling together at a corporate conference",
+    category: "Events",
+  },
   {
     src: heroOne,
     alt: "Bride and groom silhouetted in golden light beneath an arch",
