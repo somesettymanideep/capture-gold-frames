@@ -60,7 +60,7 @@ function ServicesPage() {
                       height={960}
                       loading="lazy"
                       decoding="async"
-                      className="relative aspect-[4/3] w-full object-cover"
+                       className="relative block h-auto w-full"
                     />
                   </div>
                 </Reveal>
