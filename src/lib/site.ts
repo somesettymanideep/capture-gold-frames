@@ -316,6 +316,12 @@ export const serviceDetailPhotos: Partial<
       alt: "Side-by-side portraits of the groom in a feathered turban and the bride in a pink silk saree with temple jewellery",
     },
   ],
+  maternity: [
+    {
+      src: heroMaternityArch.url,
+      alt: "Smiling mother-to-be in a pink silk saree with gold jewellery seated before a yellow marigold floral arch",
+    },
+  ],
   birthday: [
     {
       src: svcBirthdayToddler.url,
