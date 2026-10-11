@@ -39,7 +39,7 @@ export function Navbar() {
             alt={`${site.name} logo`}
             width={56}
             height={56}
-            className="h-11 w-11 shrink-0 object-contain sm:h-14 sm:w-14"
+            className="h-11 w-11 shrink-0 rounded-[5px] object-contain sm:h-14 sm:w-14"
           />
           <span className="min-w-0">
             <span className="block truncate font-[family-name:var(--font-display)] text-sm tracking-[0.18em] text-foreground uppercase sm:text-base">

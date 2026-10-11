@@ -15,7 +15,7 @@ export function Footer() {
             width={96}
             height={96}
             loading="lazy"
-            className="h-20 w-20 object-contain"
+            className="h-20 w-20 rounded-[5px] object-contain"
           />
           <h3 className="mt-5 text-lg tracking-[0.14em] uppercase">UB Capture Photography</h3>
           <p className="label-eyebrow mt-2">{site.tagline}</p>
