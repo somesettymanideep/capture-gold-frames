@@ -6,12 +6,14 @@ export function PageHero({
   image,
   imageAlt,
   crumb,
+  serviceDetail = false,
 }: {
   title: string;
   subtitle?: string;
   image: string;
   imageAlt: string;
   crumb: string;
+  serviceDetail?: boolean;
 }) {
   return (
     <section className="cinematic-theme relative flex h-[62vh] min-h-[420px] items-end overflow-hidden">
@@ -31,7 +33,13 @@ export function PageHero({
             Home
           </Link>
           <span className="mx-2 text-gold">/</span>
-          <span className="text-gold">{crumb}</span>
+          {serviceDetail ? (
+            <>
+              <Link to="/services" className="text-muted-foreground transition-colors hover:text-gold">Services</Link>
+              <span className="mx-2 text-gold">/</span>
+            </>
+          ) : null}
+          <span aria-current="page" className="text-gold">{crumb}</span>
         </nav>
         <h1 className="hero-heading animate-fade-up mt-6 text-4xl text-foreground sm:text-5xl md:text-6xl">
           {title}
@@ -41,6 +49,11 @@ export function PageHero({
           <p className="hero-subheading mt-5 max-w-2xl text-sm text-muted-foreground sm:text-base">
             {subtitle}
           </p>
+        ) : null}
+        {serviceDetail ? (
+          <Link to="/portfolio" className="mt-5 inline-flex items-center gap-2 text-xs text-gold transition-colors hover:text-foreground">
+            View Portfolio <span aria-hidden="true">→</span>
+          </Link>
         ) : null}
       </div>
     </section>
