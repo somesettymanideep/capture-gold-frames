@@ -200,7 +200,7 @@ function ContactPage() {
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover object-[70%_center]"
         />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 lg:grid-cols-[1.22fr_0.78fr] lg:px-8 lg:py-24">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 max-[1360px]:!pl-16 lg:grid-cols-[1.22fr_0.78fr] lg:px-8 lg:py-24">
           <Reveal kind="left">
             <div className="bg-card p-6 text-card-foreground shadow-2xl sm:p-10 lg:p-12">
               <ConsultationForm
