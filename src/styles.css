@@ -89,6 +89,7 @@
     oklch(0 0 0 / 35%) 100%
   );
   --overlay-image: oklch(0 0 0 / 58%);
+  --overlay-image-light: oklch(0 0 0 / 42%);
   --overlay-image-strong: oklch(0 0 0 / 76%);
   --overlay-image-gradient: linear-gradient(
     to top,
@@ -117,6 +118,7 @@
   --gold-contrast: var(--gold);
   --primary-foreground: oklch(0 0 0);
   --overlay-image: oklch(0 0 0 / 64%);
+  --overlay-image-light: oklch(0 0 0 / 48%);
   --overlay-image-strong: oklch(0 0 0 / 80%);
   --overlay-image-gradient: linear-gradient(
     to top,
@@ -135,9 +137,15 @@
 }
 
 .dark-surface {
+  --background: oklch(0 0 0);
   --foreground: oklch(1 0 0);
+  --card: oklch(0.14 0 0);
+  --card-foreground: oklch(1 0 0);
+  --muted: oklch(0.18 0 0);
   --muted-foreground: oklch(0.82 0 0);
   --border: oklch(1 0 0 / 15%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: var(--gold);
   --gold-contrast: var(--gold);
   color: var(--foreground);
 }
@@ -233,6 +241,10 @@
 
 @utility image-overlay {
   background: var(--overlay-image);
+}
+
+@utility image-overlay-light {
+  background: var(--overlay-image-light);
 }
 
 @utility image-overlay-strong {

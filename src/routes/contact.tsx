@@ -81,7 +81,7 @@ const cards: Array<{
 function ContactPage() {
   return (
     <div className="overflow-x-clip">
-      <section className="cinematic-theme relative min-h-[350px] overflow-hidden pt-24">
+      <section className="cinematic-theme relative flex min-h-[350px] items-center overflow-hidden pt-24">
         <img
           src={bannerWeddingRitual.url}
           alt="Groom applying sindoor to the bride during a traditional wedding ceremony"
@@ -92,7 +92,7 @@ function ContactPage() {
         />
         <div className="cinematic-overlay absolute inset-0" />
         <div className="service-grain pointer-events-none absolute inset-0" />
-        <div className="relative z-10 mx-auto flex max-w-7xl items-end px-5 pb-8 md:pl-16 lg:px-8 lg:pl-20">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 md:pl-16 lg:px-8 lg:pl-20">
           <Reveal kind="up">
             <div className="max-w-2xl">
               <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-3 text-[0.62rem] tracking-[0.28em] uppercase">
@@ -200,6 +200,7 @@ function ContactPage() {
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover object-[70%_center]"
         />
+        <div className="image-overlay-light absolute inset-0" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 max-[1360px]:!pl-16 lg:grid-cols-[1.22fr_0.78fr] lg:px-8 lg:py-24">
           <Reveal kind="left">
             <div className="bg-card p-6 text-card-foreground shadow-2xl sm:p-10 lg:p-12">
