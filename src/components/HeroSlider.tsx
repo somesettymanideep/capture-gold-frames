@@ -63,8 +63,7 @@ export function HeroSlider() {
 
       <div className="relative z-10 mx-auto flex h-full max-w-7xl items-center px-5 md:pl-16 lg:px-8 lg:pl-20">
         <div key={index} className="max-w-2xl">
-          <p className="label-eyebrow animate-fade-up">UB Capture Photography</p>
-          <div className="animate-gold-sweep mt-5 h-px w-24 bg-gold" />
+          <div className="animate-gold-sweep h-px w-24 bg-gold" />
           <h1 className="hero-heading animate-fade-up mt-6 text-4xl text-foreground sm:text-5xl md:text-6xl lg:text-[4.2rem]">
             {slide.heading}
           </h1>
@@ -78,8 +77,17 @@ export function HeroSlider() {
             className="animate-fade-up mt-10 flex flex-wrap gap-4"
             style={{ animationDelay: "260ms" }}
           >
-            <BrandLink to={slide.primary.to}>{slide.primary.label}</BrandLink>
-            <BrandLink to={slide.secondary.to} variant="outline">
+            <BrandLink
+              to={slide.primary.to}
+              className="shadow-[0_4px_24px_rgba(0,0,0,0.45)]"
+            >
+              {slide.primary.label}
+            </BrandLink>
+            <BrandLink
+              to={slide.secondary.to}
+              variant="outline"
+              className="bg-black/60 backdrop-blur-sm"
+            >
               {slide.secondary.label}
             </BrandLink>
           </div>
