@@ -61,7 +61,7 @@ export function HeroSlider() {
         </div>
       ))}
 
-      <div className="relative z-10 mx-auto flex h-full max-w-7xl items-center px-5 lg:px-8">
+      <div className="relative z-10 mx-auto flex h-full max-w-7xl items-center px-5 md:pl-16 lg:px-8 lg:pl-20">
         <div key={index} className="max-w-2xl">
           <p className="label-eyebrow animate-fade-up">UB Capture Photography</p>
           <div className="animate-gold-sweep mt-5 h-px w-24 bg-gold" />

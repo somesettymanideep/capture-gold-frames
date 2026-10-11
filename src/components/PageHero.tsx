@@ -25,7 +25,7 @@ export function PageHero({
         className="absolute inset-0 h-full w-full object-cover"
       />
       <div className="image-overlay-gradient absolute inset-0" />
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-16 lg:px-8 lg:pb-20">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-16 md:pl-16 lg:px-8 lg:pl-20 lg:pb-20">
         <nav aria-label="Breadcrumb" className="text-[0.65rem] tracking-[0.28em] uppercase">
           <Link to="/" className="text-muted-foreground transition-colors hover:text-gold">
             Home
