@@ -33,12 +33,12 @@ export function PageHero({
           <span className="mx-2 text-gold">/</span>
           <span className="text-gold">{crumb}</span>
         </nav>
-        <h1 className="animate-fade-up mt-6 text-4xl tracking-tight text-foreground sm:text-5xl md:text-6xl">
+        <h1 className="hero-heading animate-fade-up mt-6 text-4xl text-foreground sm:text-5xl md:text-6xl">
           {title}
         </h1>
         <div className="animate-gold-sweep mt-6 h-px w-24 bg-gold" />
         {subtitle ? (
-          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+          <p className="hero-subheading mt-5 max-w-2xl text-sm text-muted-foreground sm:text-base">
             {subtitle}
           </p>
         ) : null}

@@ -121,7 +121,7 @@ function ServiceSlider({ title, activeImage, serviceNumber }: { title: string; a
 
       <div className="absolute inset-y-0 left-0 z-10 flex w-full flex-col justify-center px-7 pb-16 sm:px-12 lg:w-[62%] lg:px-12 lg:pb-8">
         <p className="label-eyebrow">{String(serviceNumber).padStart(2, "0")} / {String(serviceCatalogue.length).padStart(2, "0")} &nbsp; {title.replace(" Photography", "")}</p>
-        <h1 className="mt-5 max-w-xl text-4xl leading-[0.95] text-foreground uppercase sm:text-6xl lg:text-5xl xl:text-6xl">{title}</h1>
+        <h1 className="hero-heading mt-5 max-w-xl text-4xl text-foreground sm:text-6xl lg:text-5xl xl:text-6xl">{title}</h1>
         <p className="mt-5 text-[0.66rem] font-medium tracking-[0.16em] text-gold uppercase sm:text-xs">Every moment deserves to be remembered.</p>
       </div>
 
