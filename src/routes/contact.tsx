@@ -102,7 +102,7 @@ function ContactPage() {
                 <span className="h-px w-7 bg-gold" />
                 <span className="text-gold-contrast">Contact Us</span>
               </nav>
-              <h1 className="label-eyebrow mb-2">Contact Us</h1>
+              <h1 className="hero-heading mb-2 text-3xl text-foreground sm:text-4xl">Contact Us</h1>
             </div>
           </Reveal>
         </div>
