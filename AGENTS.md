@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Use the shared PageHero for service-detail banners as well as other standard page banners so their image framing, spacing, and typography remain consistent.
