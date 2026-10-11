@@ -86,7 +86,7 @@ export function HeroSlider() {
             <BrandLink
               to={slide.secondary.to}
               variant="outline"
-              className="bg-black/45 backdrop-blur-sm"
+              className="bg-black/60 backdrop-blur-sm"
             >
               {slide.secondary.label}
             </BrandLink>
