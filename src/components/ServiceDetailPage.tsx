@@ -6,7 +6,14 @@ import bannerPalace from "@/assets/banner-palace-couple.jpg.asset.json";
 import { PageHero } from "@/components/PageHero";
 import { BrandAnchor, BrandLink } from "@/components/BrandButton";
 import { Reveal } from "@/components/Reveal";
-import { gallery, heroSlides, services, whatsappLink } from "@/lib/site";
+import {
+  gallery,
+  heroSlides,
+  serviceDetailPhotos,
+  services,
+  whatsappLink,
+  type ServiceKey,
+} from "@/lib/site";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { cn } from "@/lib/utils";
 
@@ -23,6 +30,8 @@ function photosForService(key: string): ServicePhoto[] {
   };
   let photos: ServicePhoto[] = [];
   if (service && uploadedServiceKeys.has(key)) photos.push({ src: service.image, alt: service.alt });
+  const dedicated = serviceDetailPhotos[key as ServiceKey] ?? [];
+  photos.push(...dedicated.map(({ src, alt }) => ({ src, alt })));
   if (key === "wedding" || key === "traditional") photos.push(...heroSlides.slice(1, 3).map((slide) => ({ src: slide.image, alt: slide.alt })));
   const extraSlide = key === "portrait" ? heroSlides[1] : key === "baby-kids" ? heroSlides[3] : undefined;
   if (extraSlide) photos.push({ src: extraSlide.image, alt: extraSlide.alt });
