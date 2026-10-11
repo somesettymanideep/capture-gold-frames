@@ -7,7 +7,7 @@ import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 export function Footer() {
   return (
     <footer className="border-t border-border bg-card">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 lg:grid-cols-4 lg:px-8 lg:py-20">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 max-[1360px]:!pl-16 lg:grid-cols-4 lg:px-8 lg:py-20">
         <div>
           <img
             src={logo.url}

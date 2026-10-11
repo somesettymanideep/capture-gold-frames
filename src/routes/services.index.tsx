@@ -41,7 +41,7 @@ function ServicesPage() {
         imageAlt="Couple in wedding finery before an illuminated palace at night"
       />
 
-      <div className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
+      <div className="mx-auto max-w-7xl px-5 max-[1360px]:!pl-16 py-24 lg:px-8 lg:py-32">
         <div className="space-y-24 lg:space-y-32">
           {services.map((service, i) => {
             const imageRight = i % 2 === 1;

@@ -19,7 +19,7 @@ export function Testimonials() {
 
   return (
     <section className="dark-surface border-y border-border bg-ink">
-      <div className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
+      <div className="mx-auto max-w-7xl px-5 max-[1360px]:!pl-16 py-24 lg:px-8 lg:py-32">
         <SectionHeading eyebrow="Testimonials" title="Stories From Our Clients" />
 
         <div className="relative mt-16 overflow-hidden">

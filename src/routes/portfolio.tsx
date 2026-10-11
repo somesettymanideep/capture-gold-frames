@@ -37,7 +37,7 @@ function PortfolioPage() {
         imageAlt="Couple in wedding finery before an illuminated palace at night"
       />
 
-      <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
+      <section className="mx-auto max-w-7xl px-5 max-[1360px]:!pl-16 py-24 lg:px-8 lg:py-32">
         <PortfolioGallery />
       </section>
 

@@ -16,7 +16,8 @@ import svcWeddingRitual from "@/assets/svc-wedding-ritual.jpg.asset.json";
 import svcBaby from "@/assets/svc-baby.jpg.asset.json";
 import svcPreweddingPalace from "@/assets/svc-prewedding-palace.jpg.asset.json";
 import svcPortraitBride from "@/assets/svc-portrait-bride.jpg.asset.json";
-import svcEvent from "@/assets/svc-event.jpg";
+import svcCorporatePodium from "@/assets/svc-corporate-podium.jpg.asset.json";
+import svcEventFamily from "@/assets/svc-event-family.jpg.asset.json";
 import svcCandid from "@/assets/svc-candid.jpg";
 import svcCinematic from "@/assets/svc-cinematic.jpg";
 import galThree from "@/assets/gal-3.jpg";
@@ -212,8 +213,8 @@ export const services: Array<{
       "Fast preview delivery",
       "Brand-ready image sets",
     ],
-    image: svcEvent,
-    alt: "Evening event stage with dramatic lighting and an audience",
+    image: svcEventFamily.url,
+    alt: "Mother in a teal silk saree holding her infant during a family celebration beneath marigold garlands",
   },
   {
     key: "food",
@@ -240,8 +241,8 @@ export const services: Array<{
       "Conference coverage",
       "Brand-consistent edits",
     ],
-    image: galCorporateGroup.url,
-    alt: "Executives posing at a corporate press event with branded backdrop",
+    image: svcCorporatePodium.url,
+    alt: "Corporate speaker in a navy suit addressing an audience from a branded podium",
   },
   {
     key: "real-estate",

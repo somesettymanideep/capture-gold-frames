@@ -41,7 +41,7 @@ function Index() {
       <ServicesGrid />
       <StatsSection />
 
-      <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
+      <section className="mx-auto max-w-7xl px-5 max-[1360px]:!pl-16 py-24 lg:px-8 lg:py-32">
         <SectionHeading
           eyebrow="Featured Work"
           title="Frames That Speak"
