@@ -5,7 +5,7 @@ import { services } from "@/lib/site";
 export function ServicesGrid() {
   return (
     <section className="dark-surface bg-ink">
-      <div className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
+      <div className="mx-auto max-w-7xl px-5 max-[1360px]:!pl-16 py-24 lg:px-8 lg:py-32">
         <div className="text-center">
           <Reveal kind="up">
             <p className="label-eyebrow">What We Offer</p>

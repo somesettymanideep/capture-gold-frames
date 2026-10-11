@@ -5,7 +5,7 @@ import { Reveal } from "@/components/Reveal";
 
 export function AboutSection() {
   return (
-    <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
+    <section className="mx-auto max-w-7xl px-5 max-[1360px]:!pl-16 py-24 lg:px-8 lg:py-32">
       <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
         <Reveal kind="left">
           <div className="relative">

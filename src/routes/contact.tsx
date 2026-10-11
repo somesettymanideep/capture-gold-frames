@@ -109,7 +109,7 @@ function ContactPage() {
       </section>
 
       <section className="dark-surface border-y border-gold/20 bg-ink">
-        <div className="mx-auto max-w-7xl px-5 py-14 lg:px-8 lg:py-16">
+        <div className="mx-auto max-w-7xl px-5 max-[1360px]:!pl-16 py-14 lg:px-8 lg:py-16">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {cards.map(({ Icon, label, value, href, note, iconClass, wide, watermark, medallion }, i) => {
               const cardClass =

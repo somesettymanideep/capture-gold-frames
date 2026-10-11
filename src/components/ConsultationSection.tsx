@@ -4,7 +4,7 @@ import { Reveal } from "@/components/Reveal";
 
 export function ConsultationSection() {
   return (
-    <section id="consultation" className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
+    <section id="consultation" className="mx-auto max-w-7xl px-5 max-[1360px]:!pl-16 py-24 lg:px-8 lg:py-32">
       <div className="grid items-stretch gap-12 lg:grid-cols-2 lg:gap-16">
         <Reveal kind="left">
           <div className="cinematic-theme relative h-full min-h-[420px] overflow-hidden">
