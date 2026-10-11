@@ -24,8 +24,8 @@ function photosForService(key: string): ServicePhoto[] {
   let photos: ServicePhoto[] = [];
   if (service && uploadedServiceKeys.has(key)) photos.push({ src: service.image, alt: service.alt });
   if (key === "wedding" || key === "traditional") photos.push(...heroSlides.slice(1, 3).map((slide) => ({ src: slide.image, alt: slide.alt })));
-  if (key === "portrait") photos.push({ src: heroSlides[1].image, alt: heroSlides[1].alt });
-  if (key === "baby-kids") photos.push({ src: heroSlides[3].image, alt: heroSlides[3].alt });
+  const extraSlide = key === "portrait" ? heroSlides[1] : key === "baby-kids" ? heroSlides[3] : undefined;
+  if (extraSlide) photos.push({ src: extraSlide.image, alt: extraSlide.alt });
   const matching = gallery.filter((photo) => categories[key]?.includes(photo.category));
   photos.push(...(matching.length ? matching : photos.length ? [] : gallery).map(({ src, alt }) => ({ src, alt })));
   return photos.filter((photo, index, all) => all.findIndex((item) => item.src === photo.src) === index);
@@ -33,7 +33,7 @@ function photosForService(key: string): ServicePhoto[] {
 
 export const serviceCatalogue = services.map((service) => {
   const photos = photosForService(service.key);
-  return { slug: service.key, title: service.title, short: service.short, image: photos[0].src, photos };
+  return { slug: service.key, title: service.title, short: service.short, image: photos[0]?.src ?? bannerPalace.url, photos };
 });
 
 const introLines = [
@@ -178,8 +178,10 @@ function MobileServiceMenu({ activeSlug }: { activeSlug: string }) {
 
 export function ServiceDetailPage({ serviceId }: { serviceId: string }) {
   const active = serviceCatalogue.find((service) => service.slug === serviceId) ?? serviceCatalogue[0];
+  if (!active) return null;
   const title = active.title;
   const featurePhoto = active.photos[0];
+  if (!featurePhoto) return null;
   const storyPhoto = active.photos[1] ?? featurePhoto;
   const activeSlug = active.slug;
   const serviceNumber = serviceCatalogue.findIndex((service) => service.slug === activeSlug) + 1;
