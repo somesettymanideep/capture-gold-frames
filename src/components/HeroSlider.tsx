@@ -69,7 +69,7 @@ export function HeroSlider() {
             {slide.heading}
           </h1>
           <p
-            className="hero-subheading animate-fade-up mt-6 max-w-xl text-sm text-muted-foreground sm:text-base"
+            className="hero-subheading animate-fade-up mt-8 max-w-xl text-sm text-muted-foreground sm:text-base"
             style={{ animationDelay: "140ms" }}
           >
             {slide.description}
