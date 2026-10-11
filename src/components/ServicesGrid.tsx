@@ -37,7 +37,7 @@ export function ServicesGrid() {
                   <span className="absolute top-0 left-0 z-10 size-4 border-t border-l border-gold-light transition-all duration-500 group-hover:size-6" />
                   <span className="absolute bottom-0 right-0 z-10 size-4 border-b border-r border-gold-light transition-all duration-500 group-hover:size-6" />
 
-                  <div className="relative aspect-[4/5] overflow-hidden grayscale transition-all duration-700 group-hover:grayscale-0">
+                  <div className="relative aspect-[4/5] overflow-hidden transition-all duration-700">
                     <img
                       src={service.image}
                       alt={service.alt}
