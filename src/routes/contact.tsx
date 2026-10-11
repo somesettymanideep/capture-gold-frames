@@ -234,7 +234,7 @@ function ContactPage() {
       </section>
 
       <section className="dark-surface grid min-h-[500px] border-t border-border bg-ink lg:grid-cols-2">
-        <div className="relative flex min-h-[430px] items-center overflow-hidden px-5 py-20 lg:px-[max(2rem,calc((100vw-80rem)/2))]">
+        <div className="relative flex min-h-[430px] items-center overflow-hidden px-5 py-20 max-[1360px]:!pl-16 lg:px-[max(2rem,calc((100vw-80rem)/2))]">
           <img
             src={galTwo}
             alt="Cinematic portrait details photographed by UB Capture"
