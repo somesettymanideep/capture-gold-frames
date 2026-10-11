@@ -1,50 +1,40 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import heroOne from "@/assets/hero-1.jpg";
-import heroTwo from "@/assets/hero-2.jpg";
-import heroThree from "@/assets/hero-3.jpg";
-import galOne from "@/assets/gal-1.jpg";
-import galTwo from "@/assets/gal-2.jpg";
-import galThree from "@/assets/gal-3.jpg";
-import galFour from "@/assets/gal-4.jpg";
-import galFive from "@/assets/gal-5.jpg";
-import svcCandid from "@/assets/svc-candid.jpg";
-import svcCinematic from "@/assets/svc-cinematic.jpg";
-import svcEvent from "@/assets/svc-event.jpg";
-import svcPortrait from "@/assets/svc-portrait.jpg";
-import svcPrewedding from "@/assets/svc-prewedding.jpg";
-import svcWedding from "@/assets/svc-wedding.jpg";
 import logo from "@/assets/ub-capture-logo.png.asset.json";
 import bannerPalace from "@/assets/banner-palace-couple.jpg.asset.json";
 import { PageHero } from "@/components/PageHero";
 import { BrandAnchor, BrandLink } from "@/components/BrandButton";
 import { Reveal } from "@/components/Reveal";
-import { whatsappLink } from "@/lib/site";
+import { gallery, heroSlides, services, whatsappLink } from "@/lib/site";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { cn } from "@/lib/utils";
 
-const slideAlts = [
-  "Bride and groom sharing a quiet wedding moment",
-  "Wedding rings exchanged in warm candlelight",
-  "Bridal details with jewellery and roses",
-  "Wedding celebration beneath golden lights",
-];
+type ServicePhoto = { src: string; alt: string };
 
-export const serviceCatalogue = [
-  { slug: "wedding", title: "Wedding Photography", short: "A complete visual story of your celebration.", image: svcWedding },
-  { slug: "pre-wedding", title: "Pre-Wedding Photography", short: "Cinematic portraits shaped around your connection.", image: svcPrewedding },
-  { slug: "portrait", title: "Portrait Photography", short: "Elegant, character-led portraiture.", image: svcPortrait },
-  { slug: "baby-kids", title: "Baby & Kids Photography", short: "Joyful little chapters, naturally preserved.", image: galFour },
-  { slug: "maternity", title: "Maternity Photography", short: "Quiet, graceful portraits of a new beginning.", image: galOne },
-  { slug: "birthday", title: "Birthday Photography", short: "Lively celebrations and meaningful details.", image: heroThree },
-  { slug: "event", title: "Event Photography", short: "Polished coverage with atmosphere and energy.", image: svcEvent },
-  { slug: "food", title: "Food Photography", short: "Rich, considered imagery made to invite.", image: galFive },
-  { slug: "corporate", title: "Corporate Photography", short: "Professional stories with a human point of view.", image: svcPortrait },
-  { slug: "real-estate", title: "Real Estate Photography", short: "Architecture presented with light and precision.", image: galThree },
-  { slug: "traditional", title: "Traditional Photography", short: "Classic coverage for every essential moment.", image: svcCandid },
-  { slug: "drone", title: "Drone Photography", short: "A cinematic perspective from above.", image: svcCinematic },
-] as const;
+const uploadedServiceKeys = new Set(["wedding", "pre-wedding", "portrait", "baby-kids", "maternity", "birthday", "event", "corporate"]);
+
+function photosForService(key: string): ServicePhoto[] {
+  const service = services.find((item) => item.key === key);
+  const categories: Record<string, string[]> = {
+    wedding: ["Weddings"], "pre-wedding": ["Pre-Weddings"], portrait: ["Portraits"],
+    "baby-kids": ["Portraits"], birthday: ["Events"], event: ["Events"],
+    corporate: ["Events"], traditional: ["Weddings"],
+  };
+  let photos: ServicePhoto[] = [];
+  if (service && uploadedServiceKeys.has(key)) photos.push({ src: service.image, alt: service.alt });
+  if (key === "wedding" || key === "traditional") photos.push(...heroSlides.slice(1, 3).map((slide) => ({ src: slide.image, alt: slide.alt })));
+  if (key === "portrait") photos.push({ src: heroSlides[1].image, alt: heroSlides[1].alt });
+  if (key === "baby-kids") photos.push({ src: heroSlides[3].image, alt: heroSlides[3].alt });
+  const matching = gallery.filter((photo) => categories[key]?.includes(photo.category));
+  photos.push(...(matching.length ? matching : photos.length ? [] : gallery).map(({ src, alt }) => ({ src, alt })));
+  return photos.filter((photo, index, all) => all.findIndex((item) => item.src === photo.src) === index);
+}
+
+export const serviceCatalogue = services.map((service) => {
+  const photos = photosForService(service.key);
+  return { slug: service.key, title: service.title, short: service.short, image: photos[0].src, photos };
+});
 
 const introLines = [
   "Your wedding day is filled with moments that happen only once.",
@@ -85,8 +75,8 @@ function ConsultationActions({ compact = false }: { compact?: boolean }) {
   );
 }
 
-function ServiceSlider({ title, activeImage, serviceNumber }: { title: string; activeImage: string; serviceNumber: number }) {
-  const images = Array.from(new Set([activeImage, heroOne, galOne, heroThree])).slice(0, 4);
+function ServiceSlider({ title, photos, serviceNumber }: { title: string; photos: ServicePhoto[]; serviceNumber: number }) {
+  const images = photos.slice(0, 4);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchStart = useRef<number | null>(null);
@@ -113,9 +103,9 @@ function ServiceSlider({ title, activeImage, serviceNumber }: { title: string; a
         touchStart.current = null;
       }}
     >
-      {images.map((image, slideIndex) => (
-        <div key={image} className={cn("absolute inset-0 transition-opacity duration-[1400ms] ease-out", slideIndex === index ? "opacity-100" : "pointer-events-none opacity-0")} aria-hidden={slideIndex !== index}>
-          <img src={image} alt={slideAlts[slideIndex] ?? `${title} celebration`} width={1920} height={1088} fetchPriority={slideIndex === 0 ? "high" : "low"} loading={slideIndex === 0 ? "eager" : "lazy"} decoding="async" className={cn("h-full w-full object-cover object-center", slideIndex === index && "animate-service-frame")} />
+      {images.map((photo, slideIndex) => (
+        <div key={photo.src} className={cn("absolute inset-0 transition-opacity duration-[1400ms] ease-out", slideIndex === index ? "opacity-100" : "pointer-events-none opacity-0")} aria-hidden={slideIndex !== index}>
+          <img src={photo.src} alt={photo.alt} width={1920} height={1088} fetchPriority={slideIndex === 0 ? "high" : "low"} loading={slideIndex === 0 ? "eager" : "lazy"} decoding="async" className={cn("h-full w-full object-cover object-center", slideIndex === index && "animate-service-frame")} />
         </div>
       ))}
       <div className="service-grain pointer-events-none absolute inset-0" />
@@ -130,8 +120,8 @@ function ServiceSlider({ title, activeImage, serviceNumber }: { title: string; a
       <div className="absolute bottom-6 left-7 z-20 flex items-center gap-5 sm:left-12 lg:bottom-8">
         <button type="button" onClick={() => move(-1)} aria-label="Previous image" className="grid size-10 place-items-center rounded-[25px] border border-foreground/35 text-foreground transition-colors hover:border-gold hover:text-gold"><ArrowLeft className="size-4" /></button>
         <div className="flex gap-2" aria-label="Slide progress">
-          {images.map((image, slideIndex) => (
-            <button key={image} type="button" onClick={() => setIndex(slideIndex)} aria-label={`Show image ${slideIndex + 1}`} className="flex h-8 items-center rounded-[25px]">
+          {images.map((photo, slideIndex) => (
+            <button key={photo.src} type="button" onClick={() => setIndex(slideIndex)} aria-label={`Show image ${slideIndex + 1}`} className="flex h-8 items-center rounded-[25px]">
               <span className={cn("h-px transition-[width,background-color] duration-500", slideIndex === index ? "w-10 bg-gold" : "w-5 bg-foreground/40 hover:bg-gold/70")} />
             </button>
           ))}
@@ -140,9 +130,9 @@ function ServiceSlider({ title, activeImage, serviceNumber }: { title: string; a
       </div>
 
       <div className="absolute bottom-5 right-5 z-20 hidden w-14 flex-col gap-2 lg:flex">
-        {images.map((image, slideIndex) => (
-          <button key={image} type="button" onClick={() => setIndex(slideIndex)} aria-label={`Show image ${slideIndex + 1}`} className={cn("h-14 overflow-hidden rounded-[2px] border transition-colors", slideIndex === index ? "border-gold" : "border-foreground/20 hover:border-gold/60")}>
-            <img src={image} alt="" className="h-full w-full object-cover" />
+        {images.map((photo, slideIndex) => (
+          <button key={photo.src} type="button" onClick={() => setIndex(slideIndex)} aria-label={`Show image ${slideIndex + 1}`} className={cn("h-14 overflow-hidden rounded-[2px] border transition-colors", slideIndex === index ? "border-gold" : "border-foreground/20 hover:border-gold/60")}>
+            <img src={photo.src} alt="" className="h-full w-full object-cover" />
           </button>
         ))}
       </div>
@@ -189,6 +179,8 @@ function MobileServiceMenu({ activeSlug }: { activeSlug: string }) {
 export function ServiceDetailPage({ serviceId }: { serviceId: string }) {
   const active = serviceCatalogue.find((service) => service.slug === serviceId) ?? serviceCatalogue[0];
   const title = active.title;
+  const featurePhoto = active.photos[0];
+  const storyPhoto = active.photos[1] ?? featurePhoto;
   const activeSlug = active.slug;
   const serviceNumber = serviceCatalogue.findIndex((service) => service.slug === activeSlug) + 1;
   const related = serviceCatalogue.filter((service) => service.slug !== activeSlug).slice(0, 3);
@@ -201,7 +193,7 @@ export function ServiceDetailPage({ serviceId }: { serviceId: string }) {
         <div className="mx-auto max-w-[1440px] border-x border-gold/25">
         <div className="grid items-start lg:grid-cols-[minmax(0,3.22fr)_minmax(285px,1fr)]">
           <article className="min-w-0 border-gold/25 lg:border-r">
-            <ServiceSlider title={title} activeImage={active.image} serviceNumber={serviceNumber} />
+            <ServiceSlider key={activeSlug} title={title} photos={active.photos} serviceNumber={serviceNumber} />
 
             <section className="grid border-b border-border lg:grid-cols-[1.12fr_.88fr]">
               <div className="px-6 py-12 sm:px-10 lg:px-12 lg:py-8">
@@ -212,7 +204,7 @@ export function ServiceDetailPage({ serviceId }: { serviceId: string }) {
                 <Reveal delay={360} className="mt-8 lg:hidden"><ConsultationActions /></Reveal>
               </div>
               <Reveal kind="right" className="relative min-h-72 overflow-hidden border-t border-border lg:min-h-0 lg:border-l lg:border-t-0">
-                <img src={galOne} alt="Bride's hands decorated with traditional henna and jewellery" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] hover:scale-105" />
+                <img src={featurePhoto.src} alt={featurePhoto.alt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] hover:scale-105" />
                 <div className="image-overlay-gradient absolute inset-0" />
                 <img src={logo.url} alt="" className="absolute left-1/2 top-1/2 w-20 -translate-x-1/2 -translate-y-1/2 opacity-80" />
                 <p className="absolute bottom-6 left-6 font-[family-name:var(--font-display)] text-lg italic text-foreground">Real Emotions.<br />Timeless Frames.</p>
@@ -233,7 +225,7 @@ export function ServiceDetailPage({ serviceId }: { serviceId: string }) {
             </section>
 
             <Reveal kind="scale" className="service-story relative min-h-[230px] overflow-hidden border-b border-gold/25 sm:min-h-[280px] lg:min-h-[210px]">
-              <img src={heroTwo} alt="Newlywed couple sharing a quiet moment at dusk" width={1920} height={1088} loading="lazy" decoding="async" className="service-story-image absolute inset-0 h-[112%] w-full object-cover" />
+              <img src={storyPhoto.src} alt={storyPhoto.alt} width={1920} height={1088} loading="lazy" decoding="async" className="service-story-image absolute inset-0 h-[112%] w-full object-cover" />
               <div className="absolute inset-0 bg-[linear-gradient(90deg,color-mix(in_oklab,var(--ink)_88%,transparent),color-mix(in_oklab,var(--ink)_28%,transparent),transparent)]" />
               <div className="absolute inset-y-0 left-0 flex items-center px-8 sm:px-12">
                 <h2 className="text-3xl leading-[0.98] uppercase sm:text-4xl">The moments<br />between the moments.</h2>
@@ -258,25 +250,22 @@ export function ServiceDetailPage({ serviceId }: { serviceId: string }) {
             <section className="border-b border-border px-6 py-12 sm:px-10 lg:px-12 lg:py-8">
               <Reveal><div className="flex items-end justify-between gap-5"><h2 className="text-xl uppercase sm:text-2xl">More Moments From Our Journey</h2><Link to="/portfolio" className="hidden items-center gap-2 text-[0.56rem] tracking-[0.14em] text-gold uppercase sm:flex">View Full Gallery <ArrowRight className="size-3" /></Link></div></Reveal>
               <div className="mt-6 grid auto-rows-[115px] grid-cols-2 gap-2 sm:auto-rows-[150px] sm:grid-cols-12">
-                {[
-                  [galOne, "Bridal jewellery and floral details", "The Details", "row-span-2 sm:col-span-4"],
-                  [galTwo, "Groom preparing in soft window light", "The Preparation", "sm:col-span-4"],
-                  [galFive, "Golden wedding stage and floral décor", "The Setting", "sm:col-span-4"],
-                  [galThree, "Couple beneath glowing celebration lights", "The Connection", "sm:col-span-5"],
-                  [galFour, "Child laughing during a celebration", "The Joy", "sm:col-span-3"],
-                ].map(([image, alt, label, placement], index) => (
-                  <Reveal key={image} kind="scale" delay={(index % 3) * 60} className={cn("group relative min-h-0 overflow-hidden border border-border", placement)}>
-                    <img src={image} alt={alt} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110" />
+                {active.photos.slice(0, 5).map((photo, index) => {
+                  const placement = ["row-span-2 sm:col-span-4", "sm:col-span-4", "sm:col-span-4", "sm:col-span-5", "sm:col-span-3"][index];
+                  return (
+                  <Reveal key={photo.src} kind="scale" delay={(index % 3) * 60} className={cn("group relative min-h-0 overflow-hidden border border-border", placement)}>
+                    <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110" />
                     <div className="image-overlay absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                    <div className="absolute inset-x-0 bottom-0 flex translate-y-3 items-center justify-between p-4 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100"><span className="text-[0.58rem] tracking-[0.18em] text-gold uppercase">{label}</span><ArrowUpRight className="size-4 text-gold" /></div>
+                    <div className="absolute inset-x-0 bottom-0 flex translate-y-3 items-center justify-between p-4 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100"><span className="text-[0.58rem] tracking-[0.18em] text-gold uppercase">{title.replace(" Photography", "")}</span><ArrowUpRight className="size-4 text-gold" /></div>
                   </Reveal>
-                ))}
+                  );
+                })}
               </div>
             </section>
 
             <section className="relative mx-6 my-7 overflow-hidden border border-gold/55 px-6 py-7 sm:mx-10 lg:mx-12 lg:grid lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-8 lg:px-10">
               <div className="gold-animated-border absolute inset-x-0 top-0 h-px" />
-              <img src={heroThree} alt="Wedding couple in cinematic silhouette" loading="lazy" decoding="async" className="absolute inset-0 h-full w-[38%] object-cover opacity-35 [mask-image:linear-gradient(to_right,black,transparent)]" />
+              <img src={featurePhoto.src} alt={featurePhoto.alt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-[38%] object-cover opacity-35 [mask-image:linear-gradient(to_right,black,transparent)]" />
               <Reveal className="relative"><h2 className="text-3xl leading-none uppercase sm:text-4xl">Ready to create<br />your story?</h2></Reveal>
               <Reveal delay={80} className="relative mt-6 lg:mt-0"><p className="mb-5 text-xs leading-5 text-muted-foreground">Let's talk about your vision and create photographs that feel as unforgettable as the moment itself.</p><ConsultationActions /></Reveal>
             </section>
