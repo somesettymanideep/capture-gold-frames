@@ -6,9 +6,7 @@ import { BrandLink } from "@/components/BrandButton";
 import { CTASection } from "@/components/CTASection";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
-import { SectionHeading } from "@/components/SectionHeading";
 import { StatsSection } from "@/components/StatsSection";
-import { timeline } from "@/lib/site";
 
 const TITLE = "About UB Capture Photography | Our Story";
 const DESCRIPTION =
@@ -141,26 +139,6 @@ function AboutPage() {
               />
             </div>
           </Reveal>
-        </div>
-      </section>
-
-      <section className="dark-surface border-y border-border bg-ink">
-        <div className="mx-auto max-w-5xl px-5 py-24 lg:px-8 lg:py-32">
-          <SectionHeading eyebrow="Milestones" title="Our Journey" />
-          <ol className="relative mt-16 border-l border-border pl-8 sm:pl-12">
-            {timeline.map((item, i) => (
-              <Reveal key={item.year} as="li" kind="right" delay={i * 70} className="relative pb-12 last:pb-0">
-                <span className="absolute -left-[2.28rem] top-1.5 size-2.5 rounded-full bg-gold sm:-left-[3.28rem]" />
-                <p className="font-[family-name:var(--font-display)] text-2xl text-gold sm:text-3xl">
-                  {item.year}
-                </p>
-                <h3 className="mt-2 text-lg tracking-tight">{item.title}</h3>
-                <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                  {item.text}
-                </p>
-              </Reveal>
-            ))}
-          </ol>
         </div>
       </section>
 
