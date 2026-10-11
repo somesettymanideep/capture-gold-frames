@@ -92,7 +92,7 @@ function ContactPage() {
         />
         <div className="cinematic-overlay absolute inset-0" />
         <div className="service-grain pointer-events-none absolute inset-0" />
-        <div className="relative z-10 mx-auto flex max-w-7xl items-end px-5 pb-8 lg:px-8">
+        <div className="relative z-10 mx-auto flex max-w-7xl items-end px-5 pb-8 md:pl-16 lg:px-8 lg:pl-20">
           <Reveal kind="up">
             <div className="max-w-2xl">
               <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-3 text-[0.62rem] tracking-[0.28em] uppercase">
@@ -102,7 +102,7 @@ function ContactPage() {
                 <span className="h-px w-7 bg-gold" />
                 <span className="text-gold-contrast">Contact Us</span>
               </nav>
-              <h1 className="label-eyebrow mb-2">Contact Us</h1>
+              <h1 className="hero-heading mb-2 text-3xl text-foreground sm:text-4xl">Contact Us</h1>
             </div>
           </Reveal>
         </div>

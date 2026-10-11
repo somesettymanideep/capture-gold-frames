@@ -61,15 +61,15 @@ export function HeroSlider() {
         </div>
       ))}
 
-      <div className="relative z-10 mx-auto flex h-full max-w-7xl items-center px-5 lg:px-8">
+      <div className="relative z-10 mx-auto flex h-full max-w-7xl items-center px-5 md:pl-16 lg:px-8 lg:pl-20">
         <div key={index} className="max-w-2xl">
           <p className="label-eyebrow animate-fade-up">UB Capture Photography</p>
           <div className="animate-gold-sweep mt-5 h-px w-24 bg-gold" />
-          <h1 className="animate-fade-up mt-6 text-4xl leading-[1.05] tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-[4.2rem]">
+          <h1 className="hero-heading animate-fade-up mt-6 text-4xl text-foreground sm:text-5xl md:text-6xl lg:text-[4.2rem]">
             {slide.heading}
           </h1>
           <p
-            className="animate-fade-up mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base"
+            className="hero-subheading animate-fade-up mt-8 max-w-xl text-sm text-muted-foreground sm:text-base"
             style={{ animationDelay: "140ms" }}
           >
             {slide.description}

@@ -25,7 +25,7 @@ export function PageHero({
         className="absolute inset-0 h-full w-full object-cover"
       />
       <div className="image-overlay-gradient absolute inset-0" />
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-16 lg:px-8 lg:pb-20">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-16 md:pl-16 lg:px-8 lg:pl-20 lg:pb-20">
         <nav aria-label="Breadcrumb" className="text-[0.65rem] tracking-[0.28em] uppercase">
           <Link to="/" className="text-muted-foreground transition-colors hover:text-gold">
             Home
@@ -33,12 +33,12 @@ export function PageHero({
           <span className="mx-2 text-gold">/</span>
           <span className="text-gold">{crumb}</span>
         </nav>
-        <h1 className="animate-fade-up mt-6 text-4xl tracking-tight text-foreground sm:text-5xl md:text-6xl">
+        <h1 className="hero-heading animate-fade-up mt-6 text-4xl text-foreground sm:text-5xl md:text-6xl">
           {title}
         </h1>
         <div className="animate-gold-sweep mt-6 h-px w-24 bg-gold" />
         {subtitle ? (
-          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+          <p className="hero-subheading mt-5 max-w-2xl text-sm text-muted-foreground sm:text-base">
             {subtitle}
           </p>
         ) : null}
