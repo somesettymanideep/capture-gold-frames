@@ -10,16 +10,16 @@ import heroCouple from "@/assets/hero-couple.jpg.asset.json";
 import heroBridePortrait from "@/assets/hero-bride-portrait.jpg.asset.json";
 import heroMuhuram from "@/assets/wedding-muhuram-couple.jpg.asset.json";
 import heroBabyBeach from "@/assets/hero-baby-beach.jpg.asset.json";
-import heroThree from "@/assets/hero-3.jpg";
-import svcWedding from "@/assets/svc-wedding.jpg";
-import svcPrewedding from "@/assets/svc-prewedding.jpg";
+import svcBirthday from "@/assets/svc-birthday.jpg.asset.json";
+import svcMaternity from "@/assets/svc-maternity.jpg.asset.json";
+import svcWeddingRitual from "@/assets/svc-wedding-ritual.jpg.asset.json";
+import svcBaby from "@/assets/svc-baby.jpg.asset.json";
+import svcPreweddingPalace from "@/assets/svc-prewedding-palace.jpg.asset.json";
+import svcPortraitBride from "@/assets/svc-portrait-bride.jpg.asset.json";
 import svcEvent from "@/assets/svc-event.jpg";
-import svcPortrait from "@/assets/svc-portrait.jpg";
 import svcCandid from "@/assets/svc-candid.jpg";
 import svcCinematic from "@/assets/svc-cinematic.jpg";
-import galOne from "@/assets/gal-1.jpg";
 import galThree from "@/assets/gal-3.jpg";
-import galFour from "@/assets/gal-4.jpg";
 import galFive from "@/assets/gal-5.jpg";
 
 /** Central site configuration — edit contact details here. */
@@ -127,8 +127,8 @@ export const services: Array<{
       "Colour-graded curated gallery",
       "Premium album design",
     ],
-    image: svcWedding,
-    alt: "Bride and groom exchanging rings in warm candlelight",
+    image: svcWeddingRitual.url,
+    alt: "Smiling bride with eyes closed receiving ceremonial blessings during a traditional wedding ritual",
   },
   {
     key: "pre-wedding",
@@ -141,8 +141,8 @@ export const services: Array<{
       "Wardrobe direction",
       "Cinematic colour grade",
     ],
-    image: svcPrewedding,
-    alt: "Couple embracing in a misty field at golden hour",
+    image: svcPreweddingPalace.url,
+    alt: "Couple posing together in an ornate palace hall with decorated arches and chandeliers",
   },
   {
     key: "portrait",
@@ -155,8 +155,8 @@ export const services: Array<{
       "Editorial retouching",
       "Print-ready files",
     ],
-    image: svcPortrait,
-    alt: "Editorial studio portrait of a woman in black with dramatic lighting",
+    image: svcPortraitBride.url,
+    alt: "Bride in a purple silk saree and gold jewellery captured in a dramatic side-profile portrait",
   },
   {
     key: "baby-kids",
@@ -169,8 +169,8 @@ export const services: Array<{
       "Patient, playful pacing",
       "Keepsake prints & albums",
     ],
-    image: galFour,
-    alt: "Child laughing joyfully at a celebration",
+    image: svcBaby.url,
+    alt: "Toddler in a miniature police uniform seated at a themed studio desk",
   },
   {
     key: "maternity",
@@ -183,8 +183,8 @@ export const services: Array<{
       "Studio or outdoor settings",
       "Fine-art retouching",
     ],
-    image: galOne,
-    alt: "Elegant hands adorned with jewellery and roses",
+    image: svcMaternity.url,
+    alt: "Expectant mother in an orange and gold silk saree posing with her partner outdoors",
   },
   {
     key: "birthday",
@@ -197,8 +197,8 @@ export const services: Array<{
       "Group and family frames",
       "Same-week previews",
     ],
-    image: heroThree,
-    alt: "Guests dancing candidly at an evening celebration",
+    image: svcBirthday.url,
+    alt: "Girl in a blue sequined lehenga beside a glowing number seven at her birthday celebration",
   },
   {
     key: "event",
