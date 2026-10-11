@@ -137,9 +137,15 @@
 }
 
 .dark-surface {
+  --background: oklch(0 0 0);
   --foreground: oklch(1 0 0);
+  --card: oklch(0.14 0 0);
+  --card-foreground: oklch(1 0 0);
+  --muted: oklch(0.18 0 0);
   --muted-foreground: oklch(0.82 0 0);
   --border: oklch(1 0 0 / 15%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: var(--gold);
   --gold-contrast: var(--gold);
   color: var(--foreground);
 }
