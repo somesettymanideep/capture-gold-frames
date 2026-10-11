@@ -13,6 +13,8 @@ import heroBabyBeach from "@/assets/hero-baby-beach.jpg.asset.json";
 import svcBirthday from "@/assets/svc-birthday.jpg.asset.json";
 import svcBirthdayToddler from "@/assets/svc-birthday-toddler.jpg.asset.json";
 import svcBirthdayDecor from "@/assets/svc-birthday-decor.jpg.asset.json";
+import svcWeddingGarlands from "@/assets/wedding-couple-garlands.webp.asset.json";
+import svcWeddingPortraits from "@/assets/wedding-bride-groom-portraits.webp.asset.json";
 import svcMaternity from "@/assets/svc-maternity.jpg.asset.json";
 import svcWeddingRitual from "@/assets/svc-wedding-ritual.jpg.asset.json";
 import svcBaby from "@/assets/svc-baby.jpg.asset.json";
@@ -294,6 +296,16 @@ export const services: Array<{
 export const serviceDetailPhotos: Partial<
   Record<ServiceKey, Array<{ src: string; alt: string }>>
 > = {
+  wedding: [
+    {
+      src: svcWeddingGarlands.url,
+      alt: "Bride in a pink and gold saree and groom in a cream sherwani smiling at each other before pink floral garlands",
+    },
+    {
+      src: svcWeddingPortraits.url,
+      alt: "Side-by-side portraits of the groom in a feathered turban and the bride in a pink silk saree with temple jewellery",
+    },
+  ],
   birthday: [
     {
       src: svcBirthdayToddler.url,
