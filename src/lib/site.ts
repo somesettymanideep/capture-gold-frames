@@ -11,6 +11,8 @@ import heroBridePortrait from "@/assets/hero-bride-portrait.jpg.asset.json";
 import heroMuhuram from "@/assets/wedding-muhuram-couple.jpg.asset.json";
 import heroBabyBeach from "@/assets/hero-baby-beach.jpg.asset.json";
 import svcBirthday from "@/assets/svc-birthday.jpg.asset.json";
+import svcBirthdayToddler from "@/assets/svc-birthday-toddler.jpg.asset.json";
+import svcBirthdayDecor from "@/assets/svc-birthday-decor.jpg.asset.json";
 import svcMaternity from "@/assets/svc-maternity.jpg.asset.json";
 import svcWeddingRitual from "@/assets/svc-wedding-ritual.jpg.asset.json";
 import svcBaby from "@/assets/svc-baby.jpg.asset.json";
@@ -287,6 +289,22 @@ export const services: Array<{
     alt: "Bride in a flowing gown lit by a single beam of light in a dark hallway",
   },
 ];
+
+/** Extra real uploads reserved for a specific service detail page. */
+export const serviceDetailPhotos: Partial<
+  Record<ServiceKey, Array<{ src: string; alt: string }>>
+> = {
+  birthday: [
+    {
+      src: svcBirthdayToddler.url,
+      alt: "Toddler in a magenta ruffled gown resting on a cream carved bench at a birthday celebration",
+    },
+    {
+      src: svcBirthdayDecor.url,
+      alt: "Bird-themed birthday stage with pastel balloon arches, a lit number one and glowing name letters",
+    },
+  ],
+};
 
 export type GalleryCategory =
   | "Weddings"
