@@ -18,7 +18,7 @@ export function CTASection() {
       <div className="gold-animated-border absolute inset-x-0 top-0 h-px" />
       <div className="gold-animated-border absolute inset-x-0 bottom-0 h-px" />
 
-      <div className="relative z-10 mx-auto max-w-3xl px-5 py-28 text-center lg:py-36">
+      <div className="relative z-10 mx-auto max-w-3xl px-5 py-28 text-center max-[1360px]:!pl-16 lg:py-36">
         <Reveal kind="up">
           <p className="label-eyebrow">Let's Begin</p>
         </Reveal>
