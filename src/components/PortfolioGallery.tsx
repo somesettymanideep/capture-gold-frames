@@ -17,7 +17,7 @@ export function PortfolioGallery({
   items = gallery,
   categories = filters,
   masonry = true,
-  imageClassName,
+  imageClassName = "rounded-[5px]",
 }: {
   items?: GalleryItem[];
   categories?: Array<GalleryCategory | "All">;
