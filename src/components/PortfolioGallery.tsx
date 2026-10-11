@@ -17,10 +17,12 @@ export function PortfolioGallery({
   items = gallery,
   categories = filters,
   masonry = true,
+  imageClassName,
 }: {
   items?: GalleryItem[];
   categories?: Array<GalleryCategory | "All">;
   masonry?: boolean;
+  imageClassName?: string;
 }) {
   const [filter, setFilter] = useState<GalleryCategory | "All">("All");
   const [open, setOpen] = useState<number | null>(null);
@@ -76,7 +78,10 @@ export function PortfolioGallery({
               type="button"
               onClick={() => setOpen(i)}
               aria-label={`Open ${item.alt}`}
-              className="group relative block h-full w-full overflow-hidden border border-border"
+              className={cn(
+                "group relative block h-full w-full overflow-hidden border border-border",
+                imageClassName,
+              )}
             >
               <img
                 src={item.src}
