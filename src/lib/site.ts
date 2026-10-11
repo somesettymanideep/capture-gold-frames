@@ -15,6 +15,7 @@ import svcBirthdayToddler from "@/assets/svc-birthday-toddler.jpg.asset.json";
 import svcBirthdayDecor from "@/assets/svc-birthday-decor.jpg.asset.json";
 import svcWeddingGarlands from "@/assets/wedding-couple-garlands.webp.asset.json";
 import svcWeddingPortraits from "@/assets/wedding-bride-groom-portraits.webp.asset.json";
+import heroMaternityArch from "@/assets/maternity-floral-arch.webp.asset.json";
 import svcMaternity from "@/assets/svc-maternity.jpg.asset.json";
 import svcWeddingRitual from "@/assets/svc-wedding-ritual.jpg.asset.json";
 import svcBaby from "@/assets/svc-baby.jpg.asset.json";
@@ -94,6 +95,15 @@ export const heroSlides = [
     primary: { label: "Explore Our Work", to: "/portfolio" as const },
     secondary: { label: "Get in Touch", to: "/contact" as const },
     alt: "Baby lying on a small white bed with a pink hat at a beach-themed photoshoot set",
+  },
+  {
+    image: heroMaternityArch.url,
+    heading: "New Beginnings, Gracefully Framed.",
+    description:
+      "Elegant maternity celebrations wrapped in colour and tradition — the glow before the newest arrival.",
+    primary: { label: "Explore Our Work", to: "/portfolio" as const },
+    secondary: { label: "Book a Consultation", to: "/contact" as const },
+    alt: "Smiling mother-to-be in a pink silk saree with gold jewellery seated before a yellow marigold floral arch",
   },
 ];
 
