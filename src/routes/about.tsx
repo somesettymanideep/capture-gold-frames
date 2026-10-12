@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import aboutMain from "@/assets/about-main.jpg";
-import founder from "@/assets/founder.jpg";
+import founder from "@/assets/founder-utkarsh.webp.asset.json";
 import bannerPalace from "@/assets/banner-palace-couple.jpg.asset.json";
 import { BrandLink } from "@/components/BrandButton";
 import { CTASection } from "@/components/CTASection";
@@ -129,10 +129,10 @@ function AboutPage() {
             <div className="relative">
               <div className="absolute -inset-3 border border-gold/35 sm:-inset-5" />
               <img
-                src={founder}
-                alt="Portrait of the founder of UB Capture Photography holding a camera"
-                width={1024}
-                height={1280}
+                src={founder.url}
+                alt="Portrait of Utkarsh Banerjee, founder of UB Capture Photography, in a dark suit"
+                width={1280}
+                height={1920}
                 loading="lazy"
                 decoding="async"
                 className="relative w-full object-cover"
