@@ -1,8 +1,10 @@
+import { useServerFn } from "@tanstack/react-start";
 import { ChevronDown, Phone, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
 import { BrandAnchor, BrandButton } from "@/components/BrandButton";
+import { submitEnquiry } from "@/lib/enquiries.functions";
 import { services, site, whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -70,14 +72,17 @@ export function ConsultationForm({
 }) {
   const [values, setValues] = useState<Values>(empty);
   const [errors, setErrors] = useState<Errors>({});
+  const [submitting, setSubmitting] = useState(false);
+  const saveEnquiry = useServerFn(submitEnquiry);
 
   const set = (key: keyof Values, value: string) => {
     setValues((v) => ({ ...v, [key]: value }));
     setErrors((e) => ({ ...e, [key]: undefined }));
   };
 
-  const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (submitting) return;
     const parsed = schema.safeParse(values);
     if (!parsed.success) {
       const next: Errors = {};
@@ -90,8 +95,24 @@ export function ConsultationForm({
       return;
     }
 
-    toast.success("Enquiry ready — continuing on WhatsApp.");
-    window.open(whatsappLink(buildMessage(parsed.data)), "_blank", "noopener,noreferrer");
+    // Open the WhatsApp tab synchronously so pop-up blockers allow it.
+    const waWindow = window.open("about:blank", "_blank");
+    setSubmitting(true);
+    try {
+      await saveEnquiry({ data: parsed.data });
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSubmitting(false);
+    }
+    const link = whatsappLink(buildMessage(parsed.data));
+    if (waWindow) {
+      waWindow.opener = null;
+      waWindow.location.href = link;
+    } else {
+      window.open(link, "_blank", "noopener,noreferrer");
+    }
+    toast.success("Thank you! Your enquiry has been received — continuing on WhatsApp.");
     setValues(empty);
   };
 
