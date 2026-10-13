@@ -11,3 +11,5 @@
 
 - Use the shared PageHero for service-detail banners as well as other standard page banners so their image framing, spacing, and typography remain consistent.
 - Derive service-detail photo sets from the shared service and uploaded-gallery configuration; use the real portfolio as a fallback when a matching service upload is unavailable, so sample imagery cannot reappear in detail views.
+
+- Contact/consultation form submissions are saved server-side to the `contact_submissions` table via `submitEnquiry` before the WhatsApp handoff, so no enquiry is lost if messaging fails.
