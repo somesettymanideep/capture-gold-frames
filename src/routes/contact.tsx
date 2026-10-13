@@ -244,21 +244,12 @@ function ContactPage() {
           className="absolute inset-0 h-full w-full object-cover object-[70%_center]"
         />
         <div className="image-overlay-light absolute inset-0" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 max-[1360px]:!pl-16 lg:grid-cols-[1.22fr_0.78fr] lg:px-8 lg:py-24">
-          <Reveal kind="left">
-            <div className="bg-card p-6 text-card-foreground shadow-2xl sm:p-10 lg:p-12">
-              <ConsultationForm
-                submitLabel="Send Enquiry"
-                serviceLabel="Service"
-                showPrivacyNote
-              />
-            </div>
-          </Reveal>
-          <Reveal kind="right">
-            <div className="max-w-md lg:pl-10">
+        <div className="relative mx-auto max-w-7xl px-5 py-20 max-[1360px]:!pl-16 lg:px-8 lg:py-24">
+          <Reveal kind="up">
+            <div className="max-w-2xl">
               <p className="label-eyebrow">Get In Touch</p>
               <h2 className="mt-5 text-4xl leading-[1.06] tracking-tight text-foreground sm:text-5xl">
-                Tell Us About <br />Your <span className="text-gold-gradient italic">Moment</span>
+                Tell Us About Your <span className="text-gold-gradient italic">Moment</span>
               </h2>
               <div className="mt-7 h-px w-24 bg-gold" />
               <p className="mt-7 text-sm leading-7 text-muted-foreground sm:text-base">
@@ -266,14 +257,28 @@ function ContactPage() {
                 plan tailored to your day. Prefer to talk? Call us or continue the conversation on
                 WhatsApp.
               </p>
-              <div className="mt-10 hidden items-center gap-5 lg:flex">
+            </div>
+          </Reveal>
+          <div className="mt-12 grid items-stretch gap-12 lg:grid-cols-2">
+            <Reveal kind="left" className="h-full">
+              <EnquirySlider />
+            </Reveal>
+            <Reveal kind="right">
+              <div className="bg-card p-6 text-card-foreground shadow-2xl sm:p-10 lg:p-12">
+                <ConsultationForm
+                  submitLabel="Send Enquiry"
+                  serviceLabel="Service"
+                  showPrivacyNote
+                />
+              </div>
+              <div className="mt-8 hidden items-center gap-5 lg:flex">
                 <img src={logo.url} alt="UB Capture Photography" className="h-16 w-16 object-contain" />
                 <p className="font-[family-name:var(--font-display)] text-xl italic leading-snug text-gold-light">
                   Your Story.<br />Our Passion.
                 </p>
               </div>
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
         </div>
       </section>
 
