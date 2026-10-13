@@ -490,17 +490,18 @@ export default function RippleDistortion({
   useEffect(() => {
     const u = uniformsRef.current;
     if (!u) return;
-    u.wave.uRings.value = rings;
-    u.composite.uStrength.value = strength;
-    u.composite.uSwirl.value = swirl;
-    u.composite.uDispersion.value = dispersion;
-    u.composite.uGlint.value = glint;
-    u.composite.uTintAmount.value = tintAmount;
-    u.composite.uGrayscale.value = grayscale ? 1 : 0;
-    u.composite.uHighlight.value = hexToRGB(highlightColor);
-    u.composite.uTint.value = hexToRGB(tint);
+    u.wave["uRings"].value = rings;
+    u.composite["uStrength"].value = strength;
+    u.composite["uSwirl"].value = swirl;
+    u.composite["uDispersion"].value = dispersion;
+    u.composite["uGlint"].value = glint;
+    u.composite["uTintAmount"].value = tintAmount;
+    u.composite["uGrayscale"].value = grayscale ? 1 : 0;
+    u.composite["uHighlight"].value = hexToRGB(highlightColor);
+    u.composite["uTint"].value = hexToRGB(tint);
     redrawRef.current = true;
   }, [rings, strength, swirl, dispersion, glint, tintAmount, grayscale, highlightColor, tint]);
+
 
   return <div ref={mountRef} className={`ripple-distortion ${className}`.trim()} />;
 }
