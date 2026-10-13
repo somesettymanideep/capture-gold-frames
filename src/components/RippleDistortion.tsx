@@ -332,7 +332,8 @@ export default function RippleDistortion({
       renderer.setSize(width, height);
       compositeUniforms.uResolution.value = [width, height];
 
-      const scale = QUALITY_SCALE[quality] || QUALITY_SCALE.high;
+      const scale = QUALITY_SCALE[quality] ?? QUALITY_SCALE["high"]!;
+
       const fieldW = Math.max(2, Math.round(width * scale));
       const fieldH = Math.max(2, Math.round(height * scale));
       displacementTarget.setSize(fieldW, fieldH);
