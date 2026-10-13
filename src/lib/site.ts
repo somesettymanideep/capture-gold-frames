@@ -397,7 +397,7 @@ export const gallery: GalleryItem[] = [
 export const stats = [
   { value: 500, suffix: "+", label: "Events Captured" },
   { value: 1000, suffix: "+", label: "Happy Clients" },
-  { value: 5, suffix: "+", label: "Years of Experience" },
+  { value: 15, suffix: "+", label: "Years of Experience" },
   { value: 10, suffix: "K+", label: "Moments Captured" },
 ];
 
