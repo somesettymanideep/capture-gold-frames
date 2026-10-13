@@ -207,8 +207,8 @@ export function ConsultationForm({
       </Field>
 
       <div className="flex flex-wrap gap-4 pt-2">
-        <BrandButton type="submit" className="min-h-12 flex-1 sm:flex-none">
-          {submitLabel}
+        <BrandButton type="submit" disabled={submitting} className="min-h-12 flex-1 sm:flex-none">
+          {submitting ? "Sending…" : submitLabel}
         </BrandButton>
         <BrandAnchor href={site.phoneHref} variant="outline" className="min-h-12 flex-1 sm:flex-none">
           <Phone className="size-4" />
