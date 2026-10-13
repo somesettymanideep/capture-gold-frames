@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from "react";
-import { RippleDistortion } from "@/components/RippleDistortionTypes";
+
 
 const RippleCanvas = lazy(() => import("@/components/RippleDistortion"));
 
