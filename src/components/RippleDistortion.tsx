@@ -436,9 +436,10 @@ export default function RippleDistortion({
       }
 
       if (active > 0) {
-        geometry.attributes.iOffset.needsUpdate = true;
-        geometry.attributes.iScale.needsUpdate = true;
-        geometry.attributes.iOpacity.needsUpdate = true;
+        geometry.attributes["iOffset"]!.needsUpdate = true;
+        geometry.attributes["iScale"]!.needsUpdate = true;
+        geometry.attributes["iOpacity"]!.needsUpdate = true;
+
 
         renderer.render({ scene: waveMesh, target: displacementTarget, clear: true });
         renderer.render({ scene: compositeMesh });
@@ -477,10 +478,11 @@ export default function RippleDistortion({
     image.decoding = "async";
     image.onload = () => {
       texture.image = image;
-      uniforms.composite.uTextureSize.value = [image.naturalWidth || 1, image.naturalHeight || 1];
+      uniforms.composite["uTextureSize"]!.value = [image.naturalWidth || 1, image.naturalHeight || 1];
       redrawRef.current = true;
       onSwapRef.current?.();
     };
+
     image.src = src;
     return () => {
       image.onload = null;
