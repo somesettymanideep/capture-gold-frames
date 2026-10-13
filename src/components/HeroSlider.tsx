@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ClientOnly } from "@tanstack/react-router";
 import { BrandLink } from "@/components/BrandButton";
+import { HeroRipple } from "@/components/HeroRipple";
 import { heroSlides } from "@/lib/site";
 import { cn } from "@/lib/utils";
+
 
 const DURATION = 7000;
 
@@ -60,6 +63,10 @@ export function HeroSlider() {
           />
         </div>
       ))}
+
+      <ClientOnly fallback={null}>
+        <HeroRipple src={slide.image} swapKey={index} />
+      </ClientOnly>
 
       <div className="relative z-10 mx-auto flex h-full max-w-7xl items-center px-5 md:pl-16 lg:px-8 lg:pl-20">
         <div key={index} className="max-w-2xl">
