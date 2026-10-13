@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import aboutMain from "@/assets/about-main.jpg";
+import aboutPoster from "@/assets/about-poster.webp.asset.json";
 import { Reveal } from "@/components/Reveal";
 
 export function AboutSection() {
