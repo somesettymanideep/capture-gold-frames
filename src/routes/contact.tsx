@@ -1,5 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import type { ComponentType } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, Clock3, Mail, MapPin, Phone } from "lucide-react";
 import formBg from "@/assets/form-bg.png.asset.json";
 import galTwo from "@/assets/gal-2.jpg";
@@ -9,7 +10,7 @@ import { BrandAnchor } from "@/components/BrandButton";
 import { ConsultationForm } from "@/components/ConsultationForm";
 import { Reveal } from "@/components/Reveal";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-import { site, whatsappLink } from "@/lib/site";
+import { gallery, site, whatsappLink } from "@/lib/site";
 
 const TITLE = "Contact UB Capture Photography | Book a Consultation";
 const DESCRIPTION =
