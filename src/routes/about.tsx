@@ -120,7 +120,17 @@ function AboutPage() {
                 feels lived-in rather than staged — a passion for storytelling carried in every
                 frame.
               </p>
-              <BrandLink to="/contact" className="mt-10">
+              <div className="mt-8 inline-flex items-center gap-4 border border-gold/45 bg-gold/10 px-5 py-3">
+                <span className="text-gold-gradient font-[family-name:var(--font-display)] text-3xl">
+                  15+
+                </span>
+                <span className="text-[0.68rem] leading-snug tracking-[0.24em] text-foreground/85 uppercase">
+                  Years of
+                  <br />
+                  Experience
+                </span>
+              </div>
+              <BrandLink to="/contact" className="mt-10 block w-fit">
                 Work With Us
               </BrandLink>
             </div>
