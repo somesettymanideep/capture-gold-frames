@@ -79,6 +79,48 @@ const cards: Array<{
   },
 ];
 
+function EnquirySlider() {
+  const slides = gallery.slice(0, 6);
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setIndex((i) => (i + 1) % slides.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [slides.length]);
+
+  return (
+    <div className="relative h-full min-h-[420px] overflow-hidden rounded-[5px] border border-gold/20 shadow-2xl lg:min-h-[560px]">
+      {slides.map((slide, i) => (
+        <img
+          key={slide.src}
+          src={slide.src}
+          alt={slide.alt}
+          loading={i === 0 ? "eager" : "lazy"}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[2000ms] ease-in-out ${
+            i === index ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      ))}
+      <div className="image-overlay-light pointer-events-none absolute inset-0" />
+      <div className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 gap-2">
+        {slides.map((slide, i) => (
+          <button
+            key={slide.src}
+            type="button"
+            aria-label={`Show photo ${i + 1}`}
+            onClick={() => setIndex(i)}
+            className={`h-1.5 rounded-full transition-all duration-500 ${
+              i === index ? "w-6 bg-gold" : "w-1.5 bg-foreground/40 hover:bg-gold/70"
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function ContactPage() {
   return (
     <div className="overflow-x-clip">
