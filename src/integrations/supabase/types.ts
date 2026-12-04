@@ -26,6 +26,7 @@ export type Database = {
           name: string
           phone: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
