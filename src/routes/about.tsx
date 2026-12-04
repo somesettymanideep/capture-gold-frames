@@ -7,6 +7,7 @@ import { CTASection } from "@/components/CTASection";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { StatsSection } from "@/components/StatsSection";
+import { hostedAssetUrl } from "@/lib/utils";
 
 const TITLE = "About UB Capture Photography | Our Story";
 const DESCRIPTION =
@@ -37,7 +38,7 @@ function AboutPage() {
         title="Our Story"
         crumb="About"
         subtitle="Photography built on emotion, patience and a deep respect for the moment."
-        image={bannerPalace.url}
+        image={hostedAssetUrl(bannerPalace.url)}
         imageAlt="Couple in wedding finery before an illuminated palace at night"
       />
 
@@ -139,7 +140,7 @@ function AboutPage() {
             <div className="relative">
               <div className="absolute -inset-3 border border-gold/35 sm:-inset-5" />
               <img
-                src={founder.url}
+                src={hostedAssetUrl(founder.url)}
                 alt="Portrait of Utkarsh Banerjee, founder of UB Capture Photography, in a dark suit"
                 width={1280}
                 height={1920}

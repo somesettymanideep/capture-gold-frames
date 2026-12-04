@@ -3,6 +3,7 @@ import { Facebook, Instagram, Mail, MapPin, Phone, Youtube } from "lucide-react"
 import logo from "@/assets/ub-capture-logo.png.asset.json";
 import { navLinks, services, site, whatsappLink } from "@/lib/site";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { hostedAssetUrl } from "@/lib/utils";
 
 export function Footer() {
   return (
@@ -10,7 +11,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 max-[1360px]:!pl-16 lg:grid-cols-4 lg:px-8 lg:py-20">
         <div>
           <img
-            src={logo.url}
+            src={hostedAssetUrl(logo.url)}
             alt={`${site.name} logo`}
             width={96}
             height={96}

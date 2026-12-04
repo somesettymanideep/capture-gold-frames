@@ -5,7 +5,7 @@ import logo from "@/assets/ub-capture-logo.png.asset.json";
 import { BrandLink } from "@/components/BrandButton";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { navLinks, site } from "@/lib/site";
-import { cn } from "@/lib/utils";
+import { cn, hostedAssetUrl } from "@/lib/utils";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -35,7 +35,7 @@ export function Navbar() {
       <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-3 lg:px-8">
         <Link to="/" className="flex min-w-0 items-center gap-3">
           <img
-            src={logo.url}
+            src={hostedAssetUrl(logo.url)}
             alt={`${site.name} logo`}
             width={56}
             height={56}

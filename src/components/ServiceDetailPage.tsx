@@ -15,7 +15,7 @@ import {
   type ServiceKey,
 } from "@/lib/site";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-import { cn } from "@/lib/utils";
+import { cn, hostedAssetUrl } from "@/lib/utils";
 
 type ServicePhoto = { src: string; alt: string };
 
@@ -42,7 +42,7 @@ function photosForService(key: string): ServicePhoto[] {
 
 export const serviceCatalogue = services.map((service) => {
   const photos = photosForService(service.key);
-  return { slug: service.key, title: service.title, short: service.short, image: photos[0]?.src ?? bannerPalace.url, photos };
+  return { slug: service.key, title: service.title, short: service.short, image: photos[0]?.src ?? hostedAssetUrl(bannerPalace.url), photos };
 });
 
 const introLines = [
@@ -198,7 +198,7 @@ export function ServiceDetailPage({ serviceId }: { serviceId: string }) {
 
   return (
     <div className="dark-surface overflow-x-clip bg-ink">
-      <PageHero title={title} crumb={title} image={bannerPalace.url} imageAlt="Couple in wedding finery before an illuminated palace at night" serviceDetail />
+      <PageHero title={title} crumb={title} image={hostedAssetUrl(bannerPalace.url)} imageAlt="Couple in wedding finery before an illuminated palace at night" serviceDetail />
       <MobileServiceMenu activeSlug={activeSlug} />
       <div className="mx-auto max-w-[1512px] px-4 py-8 sm:px-6 sm:py-10 lg:px-10 lg:py-14">
         <div className="mx-auto max-w-[1440px] border-x border-gold/25">
@@ -217,7 +217,7 @@ export function ServiceDetailPage({ serviceId }: { serviceId: string }) {
               <Reveal kind="right" className="relative min-h-72 overflow-hidden border-t border-border lg:min-h-0 lg:border-l lg:border-t-0">
                 <img src={featurePhoto.src} alt={featurePhoto.alt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] hover:scale-105" />
                 <div className="image-overlay-gradient absolute inset-0" />
-                <img src={logo.url} alt="" className="absolute left-1/2 top-1/2 w-20 -translate-x-1/2 -translate-y-1/2 opacity-80" />
+                <img src={hostedAssetUrl(logo.url)} alt="" className="absolute left-1/2 top-1/2 w-20 -translate-x-1/2 -translate-y-1/2 opacity-80" />
                 <p className="absolute bottom-6 left-6 font-[family-name:var(--font-display)] text-lg italic text-foreground">Real Emotions.<br />Timeless Frames.</p>
               </Reveal>
             </section>

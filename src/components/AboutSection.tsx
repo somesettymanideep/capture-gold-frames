@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import aboutPoster from "@/assets/about-poster.webp.asset.json";
 import { Reveal } from "@/components/Reveal";
+import { hostedAssetUrl } from "@/lib/utils";
 
 export function AboutSection() {
   return (
@@ -11,7 +12,7 @@ export function AboutSection() {
           <div className="relative">
             <div className="absolute -inset-3 border border-gold/35 sm:-inset-5" />
             <img
-              src={aboutPoster.url}
+              src={hostedAssetUrl(aboutPoster.url)}
               alt="UB Capture Photography — Your Moments, Our Passion service poster"
               width={1024}
               height={1536}

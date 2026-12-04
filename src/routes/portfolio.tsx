@@ -3,6 +3,7 @@ import bannerPalace from "@/assets/banner-palace-couple.jpg.asset.json";
 import { CTASection } from "@/components/CTASection";
 import { PageHero } from "@/components/PageHero";
 import { PortfolioGallery } from "@/components/PortfolioGallery";
+import { hostedAssetUrl } from "@/lib/utils";
 
 const TITLE = "Photography Portfolio | UB Capture Photography";
 const DESCRIPTION =
@@ -33,7 +34,7 @@ function PortfolioPage() {
         title="Our Portfolio"
         crumb="Portfolio"
         subtitle="A collection of stories, emotions, and unforgettable moments."
-        image={bannerPalace.url}
+        image={hostedAssetUrl(bannerPalace.url)}
         imageAlt="Couple in wedding finery before an illuminated palace at night"
       />
 

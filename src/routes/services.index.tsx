@@ -6,7 +6,7 @@ import { CTASection } from "@/components/CTASection";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { services } from "@/lib/site";
-import { cn } from "@/lib/utils";
+import { cn, hostedAssetUrl } from "@/lib/utils";
 
 const TITLE = "Photography Services | UB Capture Photography";
 const DESCRIPTION =
@@ -37,7 +37,7 @@ function ServicesPage() {
         title="Our Services"
         crumb="Services"
         subtitle="Photography crafted around your story."
-        image={bannerPalace.url}
+        image={hostedAssetUrl(bannerPalace.url)}
         imageAlt="Couple in wedding finery before an illuminated palace at night"
       />
 

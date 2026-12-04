@@ -27,6 +27,7 @@ import svcCandid from "@/assets/svc-candid.jpg";
 import svcCinematic from "@/assets/svc-cinematic.jpg";
 import galThree from "@/assets/gal-3.jpg";
 import galFive from "@/assets/gal-5.jpg";
+import { hostedAssetUrl } from "@/lib/utils";
 
 /** Central site configuration — edit contact details here. */
 export const site = {
@@ -61,7 +62,7 @@ export const navLinks = [
 
 export const heroSlides = [
   {
-    image: heroPalace.url,
+    image: hostedAssetUrl(heroPalace.url),
     heading: "Timeless Stories, Beautifully Told.",
     description:
       "Romantic pre-wedding portraits set against glowing palaces and moonlit architecture.",
@@ -70,7 +71,7 @@ export const heroSlides = [
     alt: "Couple in traditional attire gazing at each other before an illuminated palace at night",
   },
   {
-    image: heroBridePortrait.url,
+    image: hostedAssetUrl(heroBridePortrait.url),
     heading: "Tradition, Captured Beautifully.",
     description:
       "Classic portraits rich with colour, culture and jewellery — every ritual framed with elegance and grace.",
@@ -79,7 +80,7 @@ export const heroSlides = [
     alt: "Bride in a purple silk saree with gold jewellery before a red and gold lotus floral backdrop",
   },
   {
-    image: heroMuhuram.url,
+    image: hostedAssetUrl(heroMuhuram.url),
     heading: "Every Ritual, Timelessly Yours.",
     description:
       "Sacred wedding moments captured with warmth and artistry — the smiles, the traditions, the emotions in between.",
@@ -88,7 +89,7 @@ export const heroSlides = [
     alt: "Groom in a white turban and bride in a cream and pink silk saree seated together during a traditional wedding ritual",
   },
   {
-    image: heroBabyBeach.url,
+    image: hostedAssetUrl(heroBabyBeach.url),
     heading: "Little Moments, Big Memories.",
     description:
       "Playful baby and kids sessions full of colour and joy — every tiny expression captured forever.",
@@ -97,7 +98,7 @@ export const heroSlides = [
     alt: "Baby lying on a small white bed with a pink hat at a beach-themed photoshoot set",
   },
   {
-    image: heroMaternityArch.url,
+    image: hostedAssetUrl(heroMaternityArch.url),
     heading: "New Beginnings, Gracefully Framed.",
     description:
       "Elegant maternity celebrations wrapped in colour and tradition — the glow before the newest arrival.",
@@ -142,7 +143,7 @@ export const services: Array<{
       "Colour-graded curated gallery",
       "Premium album design",
     ],
-    image: svcWeddingRitual.url,
+    image: hostedAssetUrl(svcWeddingRitual.url),
     alt: "Smiling bride with eyes closed receiving ceremonial blessings during a traditional wedding ritual",
   },
   {
@@ -156,7 +157,7 @@ export const services: Array<{
       "Wardrobe direction",
       "Cinematic colour grade",
     ],
-    image: svcPreweddingPalace.url,
+    image: hostedAssetUrl(svcPreweddingPalace.url),
     alt: "Couple posing together in an ornate palace hall with decorated arches and chandeliers",
   },
   {
@@ -170,7 +171,7 @@ export const services: Array<{
       "Editorial retouching",
       "Print-ready files",
     ],
-    image: svcPortraitBride.url,
+    image: hostedAssetUrl(svcPortraitBride.url),
     alt: "Bride in a purple silk saree and gold jewellery captured in a dramatic side-profile portrait",
   },
   {
@@ -184,7 +185,7 @@ export const services: Array<{
       "Patient, playful pacing",
       "Keepsake prints & albums",
     ],
-    image: svcBaby.url,
+    image: hostedAssetUrl(svcBaby.url),
     alt: "Toddler in a miniature police uniform seated at a themed studio desk",
   },
   {
@@ -198,7 +199,7 @@ export const services: Array<{
       "Studio or outdoor settings",
       "Fine-art retouching",
     ],
-    image: svcMaternity.url,
+    image: hostedAssetUrl(svcMaternity.url),
     alt: "Expectant mother in an orange and gold silk saree posing with her partner outdoors",
   },
   {
@@ -212,7 +213,7 @@ export const services: Array<{
       "Group and family frames",
       "Same-week previews",
     ],
-    image: svcBirthday.url,
+    image: hostedAssetUrl(svcBirthday.url),
     alt: "Girl in a blue sequined lehenga beside a glowing number seven at her birthday celebration",
   },
   {
@@ -227,7 +228,7 @@ export const services: Array<{
       "Fast preview delivery",
       "Brand-ready image sets",
     ],
-    image: svcEventFamily.url,
+    image: hostedAssetUrl(svcEventFamily.url),
     alt: "Mother in a teal silk saree holding her infant during a family celebration beneath marigold garlands",
   },
   {
@@ -255,7 +256,7 @@ export const services: Array<{
       "Conference coverage",
       "Brand-consistent edits",
     ],
-    image: svcCorporatePodium.url,
+    image: hostedAssetUrl(svcCorporatePodium.url),
     alt: "Corporate speaker in a navy suit addressing an audience from a branded podium",
   },
   {
@@ -308,27 +309,27 @@ export const serviceDetailPhotos: Partial<
 > = {
   wedding: [
     {
-      src: svcWeddingGarlands.url,
+      src: hostedAssetUrl(svcWeddingGarlands.url),
       alt: "Bride in a pink and gold saree and groom in a cream sherwani smiling at each other before pink floral garlands",
     },
     {
-      src: svcWeddingPortraits.url,
+      src: hostedAssetUrl(svcWeddingPortraits.url),
       alt: "Side-by-side portraits of the groom in a feathered turban and the bride in a pink silk saree with temple jewellery",
     },
   ],
   maternity: [
     {
-      src: heroMaternityArch.url,
+      src: hostedAssetUrl(heroMaternityArch.url),
       alt: "Smiling mother-to-be in a pink silk saree with gold jewellery seated before a yellow marigold floral arch",
     },
   ],
   birthday: [
     {
-      src: svcBirthdayToddler.url,
+      src: hostedAssetUrl(svcBirthdayToddler.url),
       alt: "Toddler in a magenta ruffled gown resting on a cream carved bench at a birthday celebration",
     },
     {
-      src: svcBirthdayDecor.url,
+      src: hostedAssetUrl(svcBirthdayDecor.url),
       alt: "Bird-themed birthday stage with pastel balloon arches, a lit number one and glowing name letters",
     },
   ],
@@ -352,43 +353,43 @@ export type GalleryItem = {
 
 export const gallery: GalleryItem[] = [
   {
-    src: galPalaceNight.url,
+    src: hostedAssetUrl(galPalaceNight.url),
     alt: "Couple in wedding finery before an illuminated palace at night",
     category: "Pre-Weddings",
     wide: true,
   },
   {
-    src: galArchCouple.url,
+    src: hostedAssetUrl(galArchCouple.url),
     alt: "Couple posing on a carved sandstone balcony beneath a grand arch",
     category: "Pre-Weddings",
     tall: true,
   },
   {
-    src: galCorporateGroup.url,
+    src: hostedAssetUrl(galCorporateGroup.url),
     alt: "Executives posing at a corporate press event with branded backdrop",
     category: "Events",
     wide: true,
   },
   {
-    src: galCorporateTeam.url,
+    src: hostedAssetUrl(galCorporateTeam.url),
     alt: "Team members smiling together at a corporate conference",
     category: "Events",
   },
   {
-    src: galBirthday.url,
+    src: hostedAssetUrl(galBirthday.url),
     alt: "Girl in a blue lehenga celebrating her birthday beside a glowing number seven",
     category: "Events",
     tall: true,
   },
-  { src: galBaby.url, alt: "Little doctor playing in a toy hospital set", category: "Portraits" },
+  { src: hostedAssetUrl(galBaby.url), alt: "Little doctor playing in a toy hospital set", category: "Portraits" },
   {
-    src: heroWedding.url,
+    src: hostedAssetUrl(heroWedding.url),
     alt: "Bride and groom laughing as rose petals rain down during their wedding celebration",
     category: "Weddings",
     wide: true,
   },
   {
-    src: heroCouple.url,
+    src: hostedAssetUrl(heroCouple.url),
     alt: "Couple in white outfits smiling on a red bridge in front of a brick cottage",
     category: "Pre-Weddings",
   },

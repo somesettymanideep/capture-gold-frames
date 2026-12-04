@@ -11,6 +11,7 @@ import { ConsultationForm } from "@/components/ConsultationForm";
 import { Reveal } from "@/components/Reveal";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { gallery, site, whatsappLink } from "@/lib/site";
+import { hostedAssetUrl } from "@/lib/utils";
 
 const TITLE = "Contact UB Capture Photography | Book a Consultation";
 const DESCRIPTION =
@@ -126,7 +127,7 @@ function ContactPage() {
     <div className="overflow-x-clip">
       <section className="cinematic-theme relative flex min-h-[350px] items-center overflow-hidden pt-24">
         <img
-          src={bannerWeddingRitual.url}
+          src={hostedAssetUrl(bannerWeddingRitual.url)}
           alt="Groom applying sindoor to the bride during a traditional wedding ceremony"
           width={1920}
           height={1088}
@@ -236,7 +237,7 @@ function ContactPage() {
 
       <section className="dark-surface relative overflow-hidden bg-ink">
         <img
-          src={formBg.url}
+          src={hostedAssetUrl(formBg.url)}
           alt="UB Capture photographer shooting a mountain sunset scene"
           width={1536}
           height={1024}
@@ -272,7 +273,7 @@ function ContactPage() {
                 />
               </div>
               <div className="mt-8 hidden items-center gap-5 lg:flex">
-                <img src={logo.url} alt="UB Capture Photography" className="h-16 w-16 object-contain" />
+                <img src={hostedAssetUrl(logo.url)} alt="UB Capture Photography" className="h-16 w-16 object-contain" />
                 <p className="font-[family-name:var(--font-display)] text-xl italic leading-snug text-gold-light">
                   Your Story.<br />Our Passion.
                 </p>
